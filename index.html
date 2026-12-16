@@ -4,134 +4,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080710">
 <title>VAULTRA | Digital Archive</title>
+<link rel="stylesheet" href="style.css">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080710;color:#f5f0ff;
- font-family:Arial,sans-serif;min-height:100vh
-}
-header{
- padding:25px 7%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #292039
-}
-.logo{font-size:27px;font-weight:bold;letter-spacing:4px;color:#c6a0ff}
-.logo span{color:#668bff}
-.tag{font-size:11px;color:#9489aa;letter-spacing:2px}
-main{padding:55px 7%;max-width:1200px;margin:auto}
-.welcome{color:#a99abf;font-size:14px}
-h1{font-size:32px;margin:12px 0}
-h1 span{color:#ad7bff}
-.description{color:#9389a6;line-height:1.8}
-.stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:17px;margin-top:35px
-}
-.card{
- background:linear-gradient(145deg,#171126,#100d1b);
- border:1px solid #35264e;border-radius:16px;padding:23px
-}
-.card small{color:#a99abf}
-.number{font-size:30px;color:#c4a0ff;margin-top:14px}
-.section{margin-top:42px}
-.section h2{font-size:19px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-button{
- border:1px solid #8655d7;background:#211333;color:white;
- border-radius:10px;padding:13px 20px;font-size:14px;cursor:pointer
-}
-button.primary{background:linear-gradient(100deg,#7040b9,#345bca)}
-input{
- background:#100d1b;border:1px solid #493563;color:white;
- padding:13px;border-radius:9px;width:100%;margin-top:10px
-}
-footer{text-align:center;color:#655c75;padding:30px;font-size:12px}
-@media(max-width:600px){
- main{padding:35px 5%}
- h1{font-size:25px}
- header{padding:20px 5%}
-}
+.workspace{display:grid;gap:25px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.section-heading h2{font-size:17px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quick-item{padding:20px;border:1px solid var(--border);border-radius:13px;background:#151021;color:white;text-align:right}
+.quick-item span{display:block;color:var(--purple);font-size:23px;margin-bottom:12px}
+.searchbar{display:flex;gap:10px;margin-bottom:15px}
+.searchbar input{flex:1;min-width:0}
+.doc-row{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.doc-row small{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:20px 0}
+.welcome-panel{background:radial-gradient(ellipse at 10% 50%,rgba(109,63,205,.22),transparent 60%),#151020}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}
+.modal.open{display:grid}
+.modal-content{width:min(100%,430px);display:grid;gap:13px;background:#151020;border:1px solid var(--border);border-radius:17px;padding:25px}
+.modal-content h2{margin-bottom:5px}
+.modal-content label{font-size:12px;color:var(--muted)}
+.modal-content input{width:100%;margin-top:7px}
+.modal-actions{display:flex;gap:10px;margin-top:10px}
+@media(max-width:600px){.quick-grid{grid-template-columns:1fr}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}}
 </style>
 </head>
 <body>
-<header>
- <div>
-  <div class="logo">VAU<span>L</span>TRA</div>
-  <div class="tag">INTELLIGENT DIGITAL ARCHIVE</div>
- </div>
- <div style="color:#a99abf;font-size:12px">LOCAL SYSTEM</div>
-</header>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">VAU<span>L</span>TRA</div>
+ <div class="brand-subtitle">INTELLIGENT DIGITAL ARCHIVE</div>
+ <div class="nav-title">MAIN MENU</div>
+ <a class="nav-item active" href="#dashboard">◈ لوحة التحكم</a>
+ <a class="nav-item" href="#documents">▤ الوثائق</a>
+ <a class="nav-item" href="#categories">▦ التصنيفات</a>
+ <a class="nav-item" href="#departments">▥ الأقسام</a>
+ <div class="nav-title">MANAGEMENT</div>
+ <a class="nav-item" href="#employees">♙ الموظفون</a>
+ <a class="nav-item" href="#activity">◷ سجل العمليات</a>
+ <div class="nav-title">SYSTEM</div>
+ <a class="nav-item" href="#settings">⚙ الإعدادات</a>
+</aside>
 
-<main>
- <div class="welcome">مركز إدارة الأرشيف الرقمي</div>
- <h1>مرحباً بك في <span>VAULTRA</span></h1>
- <p class="description">
- منصتك الذكية لتنظيم الوثائق وحفظها والبحث عنها بسهولة وأمان.
- </p>
-
- <div class="stats">
-  <div class="card">
-   <small>إجمالي الوثائق</small>
-   <div class="number" id="total">0</div>
+<main class="main-content" id="dashboard">
+ <div class="topbar">
+  <div>
+   <div class="page-title">لوحة التحكم</div>
+   <div class="page-subtitle">مركز إدارة الأرشيف الرقمي</div>
   </div>
-  <div class="card">
-   <small>التصنيفات</small>
-   <div class="number">0</div>
-  </div>
-  <div class="card">
-   <small>الموظفون</small>
-   <div class="number">0</div>
-  </div>
+  <button class="primary-btn" onclick="openModal()">+ إضافة وثيقة</button>
  </div>
 
- <div class="section">
-  <h2>البحث في الأرشيف</h2>
-  <input id="search" placeholder="ابحثي برقم الوثيقة أو عنوانها...">
-  <div class="actions">
-   <button class="primary" onclick="searchDocs()">بحث</button>
-   <button onclick="addDoc()">+ إضافة وثيقة</button>
-  </div>
-  <div id="results" style="margin-top:20px;color:#bca9d5"></div>
- </div>
+ <div class="workspace">
+  <section class="panel welcome-panel">
+   <div style="color:#b69bdf;font-size:12px">WELCOME TO YOUR DIGITAL ARCHIVE</div>
+   <h1 style="font-size:27px;margin:15px 0">ذاكرتك الرقمية، <span style="color:#ae85ff">بأمان.</span></h1>
+   <p style="color:var(--muted);font-size:13px;line-height:1.9">نظام VAULTRA لتنظيم الوثائق وإدارتها والبحث عنها بسهولة.</p>
+  </section>
 
- <div class="section">
-  <h2>الوصول السريع</h2>
-  <div class="actions">
-   <button onclick="alert('سيتم تطوير قسم الوثائق')">الوثائق</button>
-   <button onclick="alert('سيتم تطوير قسم التصنيفات')">التصنيفات</button>
-   <button onclick="alert('سيتم تطوير قسم الموظفين')">الموظفون والصلاحيات</button>
-   <button onclick="alert('سيتم تطوير سجل العمليات')">سجل العمليات</button>
-  </div>
+  <section class="stats-grid">
+   <div class="panel"><div class="stat-label">إجمالي الوثائق</div><div class="stat-number" id="total">0</div></div>
+   <div class="panel"><div class="stat-label">التصنيفات</div><div class="stat-number">0</div></div>
+   <div class="panel"><div class="stat-label">الأقسام</div><div class="stat-number">0</div></div>
+   <div class="panel"><div class="stat-label">الموظفون</div><div class="stat-number">0</div></div>
+  </section>
+
+  <section class="panel" id="documents">
+   <div class="section-heading">
+    <h2>البحث في الأرشيف</h2>
+   </div>
+   <div class="searchbar">
+    <input id="search" placeholder="رقم الوثيقة أو عنوانها...">
+    <input id="dateSearch" type="date" min="2020-01-01">
+    <button class="primary-btn" onclick="searchDocs()">بحث</button>
+   </div>
+   <div id="results" class="empty">لا توجد وثائق مضافة حتى الآن.</div>
+  </section>
+
+  <section>
+   <div class="section-heading"><h2>الوصول السريع</h2></div>
+   <div class="quick-grid">
+    <button class="quick-item" onclick="openModal()"><span>＋</span>إضافة وثيقة</button>
+    <button class="quick-item" onclick="alert('قسم التصنيفات قيد التطوير')"><span>▦</span>التصنيفات</button>
+    <button class="quick-item" onclick="alert('قسم الموظفين قيد التطوير')"><span>♙</span>إدارة الموظفين</button>
+   </div>
+  </section>
+
+  <section class="panel" id="activity">
+   <h2 style="font-size:17px;margin-bottom:15px">آخر النشاطات</h2>
+   <div id="activityList" class="empty">لا توجد نشاطات حتى الآن.</div>
+  </section>
  </div>
 </main>
+</div>
 
-<footer>VAULTRA © 2026 — Your Company's Digital Memory</footer>
+<div class="modal" id="docModal">
+ <div class="modal-content">
+  <h2>إضافة وثيقة جديدة</h2>
+  <label>عنوان الوثيقة<input id="docTitle" placeholder="عنوان الوثيقة"></label>
+  <label>رقم الوثيقة<input id="docNumber" placeholder="رقم الوثيقة"></label>
+  <label>تاريخ الوثيقة<input id="docDate" type="date" min="2020-01-01"></label>
+  <div class="modal-actions">
+   <button class="primary-btn" onclick="saveDoc()">حفظ</button>
+   <button class="quick-item" onclick="closeModal()">إلغاء</button>
+  </div>
+ </div>
+</div>
 
 <script>
 let documents=[];
-function addDoc(){
- let title=prompt("أدخلي عنوان الوثيقة:");
- if(!title)return;
- let number=prompt("أدخلي رقم الوثيقة:");
- if(!number)return;
- let date=prompt("أدخلي التاريخ (YYYY-MM-DD):");
- if(!date)return;
+
+function openModal(){
+ document.getElementById('docModal').classList.add('open');
+}
+function closeModal(){
+ document.getElementById('docModal').classList.remove('open');
+}
+function saveDoc(){
+ const title=document.getElementById('docTitle').value.trim();
+ const number=document.getElementById('docNumber').value.trim();
+ const date=document.getElementById('docDate').value;
+ if(!title||!number||!date){
+  alert('يرجى ملء جميع البيانات');
+  return;
+ }
+ if(date<'2020-01-01'){
+  alert('التاريخ يجب أن يكون من سنة 2020 فما بعد');
+  return;
+ }
  documents.push({title,number,date});
- document.getElementById("total").textContent=documents.length;
- alert("تمت إضافة الوثيقة إلى العرض التجريبي.");
+ document.getElementById('total').textContent=documents.length;
+ document.getElementById('activityList').textContent='تمت إضافة الوثيقة: '+title;
+ closeModal();
+ document.getElementById('docTitle').value='';
+ document.getElementById('docNumber').value='';
+ document.getElementById('docDate').value='';
+ searchDocs();
 }
 function searchDocs(){
- let q=document.getElementById("search").value.toLowerCase();
- let found=documents.filter(d=>
- d.title.toLowerCase().includes(q)||
- d.number.toLowerCase().includes(q)||
- d.date.includes(q)
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const date=document.getElementById('dateSearch').value;
+ const found=documents.filter(d=>
+  (d.title.toLowerCase().includes(q)||d.number.toLowerCase().includes(q))&&
+  (!date||d.date===date)
  );
- document.getElementById("results").innerHTML=
- found.length?found.map(d=>
- `<div class="card" style="margin-bottom:10px">
- ${d.title}<br><small>${d.number} — ${d.date}</small></div>`
- ).join(""):"لا توجد نتائج.";
+ const results=document.getElementById('results');
+ results.innerHTML=found.length?
+  found.map(d=>`<div class="doc-row"><span>${escapeHTML(d.title)}<br><small>${escapeHTML(d.number)}</small></span><small>${d.date}</small></div>`).join(''):
+  '<div class="empty">لا توجد نتائج مطابقة.</div>';
+}
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
 </body>
