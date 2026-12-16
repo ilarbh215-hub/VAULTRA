@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAULTRA | Digital Archive</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080710;color:#f5f0ff;
+ font-family:Arial,sans-serif;min-height:100vh
+}
+header{
+ padding:25px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #292039
+}
+.logo{font-size:27px;font-weight:bold;letter-spacing:4px;color:#c6a0ff}
+.logo span{color:#668bff}
+.tag{font-size:11px;color:#9489aa;letter-spacing:2px}
+main{padding:55px 7%;max-width:1200px;margin:auto}
+.welcome{color:#a99abf;font-size:14px}
+h1{font-size:32px;margin:12px 0}
+h1 span{color:#ad7bff}
+.description{color:#9389a6;line-height:1.8}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:17px;margin-top:35px
+}
+.card{
+ background:linear-gradient(145deg,#171126,#100d1b);
+ border:1px solid #35264e;border-radius:16px;padding:23px
+}
+.card small{color:#a99abf}
+.number{font-size:30px;color:#c4a0ff;margin-top:14px}
+.section{margin-top:42px}
+.section h2{font-size:19px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+button{
+ border:1px solid #8655d7;background:#211333;color:white;
+ border-radius:10px;padding:13px 20px;font-size:14px;cursor:pointer
+}
+button.primary{background:linear-gradient(100deg,#7040b9,#345bca)}
+input{
+ background:#100d1b;border:1px solid #493563;color:white;
+ padding:13px;border-radius:9px;width:100%;margin-top:10px
+}
+footer{text-align:center;color:#655c75;padding:30px;font-size:12px}
+@media(max-width:600px){
+ main{padding:35px 5%}
+ h1{font-size:25px}
+ header{padding:20px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">VAU<span>L</span>TRA</div>
+  <div class="tag">INTELLIGENT DIGITAL ARCHIVE</div>
+ </div>
+ <div style="color:#a99abf;font-size:12px">LOCAL SYSTEM</div>
+</header>
+
+<main>
+ <div class="welcome">مركز إدارة الأرشيف الرقمي</div>
+ <h1>مرحباً بك في <span>VAULTRA</span></h1>
+ <p class="description">
+ منصتك الذكية لتنظيم الوثائق وحفظها والبحث عنها بسهولة وأمان.
+ </p>
+
+ <div class="stats">
+  <div class="card">
+   <small>إجمالي الوثائق</small>
+   <div class="number" id="total">0</div>
+  </div>
+  <div class="card">
+   <small>التصنيفات</small>
+   <div class="number">0</div>
+  </div>
+  <div class="card">
+   <small>الموظفون</small>
+   <div class="number">0</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>البحث في الأرشيف</h2>
+  <input id="search" placeholder="ابحثي برقم الوثيقة أو عنوانها...">
+  <div class="actions">
+   <button class="primary" onclick="searchDocs()">بحث</button>
+   <button onclick="addDoc()">+ إضافة وثيقة</button>
+  </div>
+  <div id="results" style="margin-top:20px;color:#bca9d5"></div>
+ </div>
+
+ <div class="section">
+  <h2>الوصول السريع</h2>
+  <div class="actions">
+   <button onclick="alert('سيتم تطوير قسم الوثائق')">الوثائق</button>
+   <button onclick="alert('سيتم تطوير قسم التصنيفات')">التصنيفات</button>
+   <button onclick="alert('سيتم تطوير قسم الموظفين')">الموظفون والصلاحيات</button>
+   <button onclick="alert('سيتم تطوير سجل العمليات')">سجل العمليات</button>
+  </div>
+ </div>
+</main>
+
+<footer>VAULTRA © 2026 — Your Company's Digital Memory</footer>
+
+<script>
+let documents=[];
+function addDoc(){
+ let title=prompt("أدخلي عنوان الوثيقة:");
+ if(!title)return;
+ let number=prompt("أدخلي رقم الوثيقة:");
+ if(!number)return;
+ let date=prompt("أدخلي التاريخ (YYYY-MM-DD):");
+ if(!date)return;
+ documents.push({title,number,date});
+ document.getElementById("total").textContent=documents.length;
+ alert("تمت إضافة الوثيقة إلى العرض التجريبي.");
+}
+function searchDocs(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let found=documents.filter(d=>
+ d.title.toLowerCase().includes(q)||
+ d.number.toLowerCase().includes(q)||
+ d.date.includes(q)
+ );
+ document.getElementById("results").innerHTML=
+ found.length?found.map(d=>
+ `<div class="card" style="margin-bottom:10px">
+ ${d.title}<br><small>${d.number} — ${d.date}</small></div>`
+ ).join(""):"لا توجد نتائج.";
+}
+</script>
+</body>
+</html>
