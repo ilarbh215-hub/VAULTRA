@@ -1,159 +1,490 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VAULTRA | نظام الأرشفة الذكي</title>
+  <meta name="theme-color" content="#080710">
+  <title>VAULTRA | Smart Archive System</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <div class="app">
-    <aside class="sidebar">
-      <div class="logo">VAULTRA<span>.</span></div>
-      <p class="subtitle">SMART ARCHIVE SYSTEM</p>
+<div class="app">
 
-      <nav>
-        <a href="#dashboard" class="active">⌂ لوحة التحكم</a>
-        <a href="#documents">▤ الوثائق</a>
-        <a href="#search-section">⌕ البحث الذكي</a>
-        <a href="#activity">◷ سجل النشاطات</a>
-      </nav>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
 
-      <div class="sidebar-footer">
-        <span>SECURE DIGITAL ARCHIVE</span>
-        <p>VAULTRA © 2026</p>
-      </div>
-    </aside>
+    <div class="logo">VAULTRA<span>.</span></div>
+    <p class="subtitle">SMART ARCHIVE SYSTEM</p>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <p class="welcome">مرحباً بك في</p>
-          <h1>مركز إدارة الأرشيف</h1>
-        </div>
-        <div class="status">
-          <span class="status-dot"></span>
-          النظام يعمل
-        </div>
-      </header>
+    <nav>
+      <a href="#dashboard" class="active">⌂ Tableau de bord</a>
+      <a href="#documents">▤ Documents</a>
+      <a href="#search-section">⌕ Recherche intelligente</a>
+      <a href="#boxes">▣ Boîtes d'archives</a>
+      <a href="#folders">▤ Dossiers</a>
+      <a href="#structure">⌘ Structure d'archive</a>
+      <a href="#activity">◷ Historique des activités</a>
+    </nav>
 
-      <section id="dashboard">
-        <div class="hero">
-          <div>
-            <p class="eyebrow">INTELLIGENT ARCHIVE MANAGEMENT</p>
-            <h2>كل وثائقك في مكان واحد.</h2>
-            <p>إدارة، حفظ، وتنظيم الوثائق الرقمية بسهولة وأمان.</p>
-            <button class="primary-btn" onclick="openModal()">
-              + إضافة وثيقة جديدة
-            </button>
-          </div>
-          <div class="hero-icon">▤</div>
-        </div>
-
-        <div class="stats">
-          <div class="stat-card">
-            <span>إجمالي الوثائق</span>
-            <strong id="total">0</strong>
-            <small>وثيقة محفوظة</small>
-          </div>
-          <div class="stat-card">
-            <span>وثائق سنة 2026</span>
-            <strong id="yearTotal">0</strong>
-            <small>وثيقة هذا العام</small>
-          </div>
-          <div class="stat-card">
-            <span>حالة النظام</span>
-            <strong class="online">نشط</strong>
-            <small>جاهز للعمل</small>
-          </div>
-        </div>
-      </section>
-
-      <section id="search-section" class="panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SMART SEARCH</p>
-            <h2>البحث عن وثيقة</h2>
-          </div>
-        </div>
-
-        <div class="search-area">
-          <input id="search" type="text"
-            placeholder="ابحث برقم الوثيقة أو عنوانها..."
-            oninput="searchDocs()">
-
-          <input id="dateSearch" type="date"
-            min="2020-01-01" onchange="searchDocs()">
-
-          <button class="primary-btn" onclick="searchDocs()">بحث</button>
-        </div>
-      </section>
-
-      <section id="documents" class="panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">DOCUMENT DATABASE</p>
-            <h2>الوثائق المحفوظة</h2>
-          </div>
-          <button class="secondary-btn" onclick="openModal()">+ إضافة</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>رقم الوثيقة</th>
-                <th>عنوان الوثيقة</th>
-                <th>التاريخ</th>
-                <th>الإجراء</th>
-              </tr>
-            </thead>
-            <tbody id="results">
-              <tr>
-                <td colspan="4" class="empty">لا توجد وثائق حالياً</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="activity" class="panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">ACTIVITY LOG</p>
-            <h2>آخر النشاطات</h2>
-          </div>
-        </div>
-        <div id="activityList" class="activity-list">
-          <p class="empty">لا توجد نشاطات بعد.</p>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="documentModal" class="modal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">×</button>
-      <p class="eyebrow">NEW DOCUMENT</p>
-      <h2>إضافة وثيقة جديدة</h2>
-
-      <label for="docTitle">عنوان الوثيقة</label>
-      <input id="docTitle" type="text" placeholder="أدخل عنوان الوثيقة">
-
-      <label for="docNumber">رقم الوثيقة</label>
-      <input id="docNumber" type="text" placeholder="أدخل رقم الوثيقة">
-
-      <label for="docDate">تاريخ الوثيقة</label>
-      <input id="docDate" type="date" min="2020-01-01">
-
-      <button class="primary-btn full-btn" onclick="saveDoc()">
-        حفظ الوثيقة
-      </button>
+    <div class="sidebar-footer">
+      <span>SECURE DIGITAL ARCHIVE</span>
+      <p>VAULTRA © 2026</p>
     </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+      <div>
+        <p class="welcome">Bienvenue sur</p>
+        <h1>Centre de gestion des archives</h1>
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Système opérationnel
+      </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+
+      <div class="hero">
+
+        <div>
+          <p class="eyebrow">INTELLIGENT ARCHIVE MANAGEMENT</p>
+
+          <h2>Tous vos documents au même endroit.</h2>
+
+          <p>
+            Organisez, recherchez et gérez vos documents numériques
+            depuis une seule plateforme.
+          </p>
+
+          <button class="primary-btn" onclick="openModal()">
+            + Ajouter un document
+          </button>
+        </div>
+
+        <div class="hero-icon">▤</div>
+
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats">
+
+        <div class="stat-card">
+          <span>Total des documents</span>
+          <strong id="total">0</strong>
+          <small>Documents enregistrés</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Documents de 2026</span>
+          <strong id="yearTotal">0</strong>
+          <small>Documents de cette année</small>
+        </div>
+
+        <div class="stat-card">
+          <span>État du système</span>
+          <strong class="online">Actif</strong>
+          <small>Interface opérationnelle</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search-section" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SMART SEARCH</p>
+          <h2>Recherche de documents</h2>
+        </div>
+      </div>
+
+      <div class="search-area">
+
+        <input
+          id="search"
+          type="text"
+          placeholder="Numéro du document ou intitulé..."
+          oninput="searchDocs()"
+        >
+
+        <input
+          id="dateSearch"
+          type="date"
+          min="2020-01-01"
+          onchange="searchDocs()"
+        >
+
+        <button class="primary-btn" onclick="searchDocs()">
+          Rechercher
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section id="documents" class="panel">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">DOCUMENT DATABASE</p>
+          <h2>Documents archivés</h2>
+        </div>
+
+        <button class="secondary-btn" onclick="openModal()">
+          + Ajouter
+        </button>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Numéro du document</th>
+              <th>Intitulé</th>
+              <th>Date du document</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="results">
+
+            <tr>
+              <td colspan="4" class="empty">
+                Aucun document enregistré.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- ARCHIVE BOXES -->
+    <section id="boxes" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ARCHIVE STORAGE</p>
+          <h2>Boîtes d'archives</h2>
+        </div>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <span>Gestion des boîtes</span>
+          <strong>▣</strong>
+          <small>Organisation des archives par boîte</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Classement</span>
+          <strong>⌘</strong>
+          <small>Regroupement des documents</small>
+        </div>
+
+      </div>
+
+      <p class="empty">
+        Module de gestion des boîtes en préparation.
+      </p>
+
+    </section>
+
+    <!-- FOLDERS -->
+    <section id="folders" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FOLDER MANAGEMENT</p>
+          <h2>Dossiers d'archives</h2>
+        </div>
+      </div>
+
+      <p class="empty">
+        Le classement des documents par dossiers sera disponible
+        dans une prochaine version.
+      </p>
+
+    </section>
+
+    <!-- ARCHIVE STRUCTURE -->
+    <section id="structure" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ARCHIVE ORGANIZATION</p>
+          <h2>Structure d'archive</h2>
+        </div>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <span>Documents</span>
+          <strong>▤</strong>
+          <small>Unité documentaire</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Dossiers</span>
+          <strong>▰</strong>
+          <small>Regroupement documentaire</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Boîtes</span>
+          <strong>▣</strong>
+          <small>Unité de conservation</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ACTIVITY LOG -->
+    <section id="activity" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACTIVITY LOG</p>
+          <h2>Historique des activités</h2>
+        </div>
+      </div>
+
+      <div id="activityList" class="activity-list">
+
+        <p class="empty">
+          Aucune activité enregistrée pour le moment.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ADD DOCUMENT MODAL -->
+<div id="documentModal" class="modal">
+
+  <div class="modal-content">
+
+    <button class="close-btn" onclick="closeModal()">×</button>
+
+    <p class="eyebrow">NEW DOCUMENT</p>
+    <h2>Ajouter un document</h2>
+
+    <label for="docTitle">Intitulé du document</label>
+    <input
+      id="docTitle"
+      type="text"
+      placeholder="Saisir l'intitulé du document"
+    >
+
+    <label for="docNumber">Numéro du document</label>
+    <input
+      id="docNumber"
+      type="text"
+      placeholder="Saisir le numéro du document"
+    >
+
+    <label for="docDate">Date du document</label>
+    <input
+      id="docDate"
+      type="date"
+      min="2020-01-01"
+    >
+
+    <button class="primary-btn full-btn" onclick="saveDoc()">
+      Enregistrer le document
+    </button>
+
   </div>
 
-  <script src="script.js"></script>
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+/* VAULTRA INTERFACE FUNCTIONS */
+
+function openModal() {
+  document.getElementById("documentModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("documentModal").style.display = "none";
+}
+
+function saveDoc() {
+
+  const title = document.getElementById("docTitle").value.trim();
+  const number = document.getElementById("docNumber").value.trim();
+  const date = document.getElementById("docDate").value;
+
+  if (!title || !number || !date) {
+    alert("Veuillez remplir tous les champs.");
+    return;
+  }
+
+  if (date < "2020-01-01") {
+    alert("La date doit être à partir de 2020.");
+    return;
+  }
+
+  try {
+
+    if (!window.VAULTRA) {
+      alert("Le système d'archivage n'est pas disponible.");
+      return;
+    }
+
+    window.VAULTRA.addDocument({ title, number, date });
+
+    document.getElementById("docTitle").value = "";
+    document.getElementById("docNumber").value = "";
+    document.getElementById("docDate").value = "";
+
+    closeModal();
+    renderDocuments();
+
+    addActivity("Ajout du document : " + title);
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+
+function renderDocuments(data) {
+
+  const documents = data || window.VAULTRA.documents;
+  const results = document.getElementById("results");
+
+  if (!documents || documents.length === 0) {
+    results.innerHTML = `
+      <tr>
+        <td colspan="4" class="empty">
+          Aucun document trouvé.
+        </td>
+      </tr>
+    `;
+    updateStatistics();
+    return;
+  }
+
+  results.innerHTML = documents.map(doc => `
+    <tr>
+      <td>${escapeHTML(doc.number)}</td>
+      <td>${escapeHTML(doc.title)}</td>
+      <td>${escapeHTML(doc.date)}</td>
+      <td>—</td>
+    </tr>
+  `).join("");
+
+  updateStatistics();
+}
+
+
+function searchDocs() {
+
+  const query = document.getElementById("search").value.trim();
+  const date = document.getElementById("dateSearch").value;
+
+  const results = window.VAULTRA.searchDocuments({
+    query: query,
+    date: date
+  });
+
+  renderDocuments(results);
+}
+
+
+function updateStatistics() {
+
+  const documents = window.VAULTRA.documents || [];
+
+  document.getElementById("total").textContent = documents.length;
+
+  const currentYear = new Date().getFullYear().toString();
+
+  const yearTotal = documents.filter(doc =>
+    doc.date.startsWith(currentYear)
+  ).length;
+
+  document.getElementById("yearTotal").textContent = yearTotal;
+}
+
+
+function addActivity(message) {
+
+  const activityList = document.getElementById("activityList");
+
+  if (activityList.querySelector(".empty")) {
+    activityList.innerHTML = "";
+  }
+
+  const item = document.createElement("p");
+  item.textContent = message + " — " + new Date().toLocaleString("fr-FR");
+
+  activityList.prepend(item);
+}
+
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+
+/* INITIALIZATION */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  if (window.VAULTRA) {
+    renderDocuments();
+  }
+
+});
+
+document.getElementById("documentModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeModal();
+  }
+});
+</script>
+
 </body>
 </html>
