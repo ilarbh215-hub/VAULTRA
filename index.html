@@ -2,161 +2,158 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080710">
-<title>VAULTRA | Digital Archive</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.workspace{display:grid;gap:25px}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.section-heading h2{font-size:17px}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.quick-item{padding:20px;border:1px solid var(--border);border-radius:13px;background:#151021;color:white;text-align:right}
-.quick-item span{display:block;color:var(--purple);font-size:23px;margin-bottom:12px}
-.searchbar{display:flex;gap:10px;margin-bottom:15px}
-.searchbar input{flex:1;min-width:0}
-.doc-row{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:13px}
-.doc-row small{color:var(--muted)}
-.empty{color:var(--muted);font-size:13px;padding:20px 0}
-.welcome-panel{background:radial-gradient(ellipse at 10% 50%,rgba(109,63,205,.22),transparent 60%),#151020}
-.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}
-.modal.open{display:grid}
-.modal-content{width:min(100%,430px);display:grid;gap:13px;background:#151020;border:1px solid var(--border);border-radius:17px;padding:25px}
-.modal-content h2{margin-bottom:5px}
-.modal-content label{font-size:12px;color:var(--muted)}
-.modal-content input{width:100%;margin-top:7px}
-.modal-actions{display:flex;gap:10px;margin-top:10px}
-@media(max-width:600px){.quick-grid{grid-template-columns:1fr}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAULTRA | نظام الأرشفة الذكي</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand">VAU<span>L</span>TRA</div>
- <div class="brand-subtitle">INTELLIGENT DIGITAL ARCHIVE</div>
- <div class="nav-title">MAIN MENU</div>
- <a class="nav-item active" href="#dashboard">◈ لوحة التحكم</a>
- <a class="nav-item" href="#documents">▤ الوثائق</a>
- <a class="nav-item" href="#categories">▦ التصنيفات</a>
- <a class="nav-item" href="#departments">▥ الأقسام</a>
- <div class="nav-title">MANAGEMENT</div>
- <a class="nav-item" href="#employees">♙ الموظفون</a>
- <a class="nav-item" href="#activity">◷ سجل العمليات</a>
- <div class="nav-title">SYSTEM</div>
- <a class="nav-item" href="#settings">⚙ الإعدادات</a>
-</aside>
 
-<main class="main-content" id="dashboard">
- <div class="topbar">
-  <div>
-   <div class="page-title">لوحة التحكم</div>
-   <div class="page-subtitle">مركز إدارة الأرشيف الرقمي</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">VAULTRA<span>.</span></div>
+      <p class="subtitle">SMART ARCHIVE SYSTEM</p>
+
+      <nav>
+        <a href="#dashboard" class="active">⌂ لوحة التحكم</a>
+        <a href="#documents">▤ الوثائق</a>
+        <a href="#search-section">⌕ البحث الذكي</a>
+        <a href="#activity">◷ سجل النشاطات</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>SECURE DIGITAL ARCHIVE</span>
+        <p>VAULTRA © 2026</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="welcome">مرحباً بك في</p>
+          <h1>مركز إدارة الأرشيف</h1>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span>
+          النظام يعمل
+        </div>
+      </header>
+
+      <section id="dashboard">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">INTELLIGENT ARCHIVE MANAGEMENT</p>
+            <h2>كل وثائقك في مكان واحد.</h2>
+            <p>إدارة، حفظ، وتنظيم الوثائق الرقمية بسهولة وأمان.</p>
+            <button class="primary-btn" onclick="openModal()">
+              + إضافة وثيقة جديدة
+            </button>
+          </div>
+          <div class="hero-icon">▤</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <span>إجمالي الوثائق</span>
+            <strong id="total">0</strong>
+            <small>وثيقة محفوظة</small>
+          </div>
+          <div class="stat-card">
+            <span>وثائق سنة 2026</span>
+            <strong id="yearTotal">0</strong>
+            <small>وثيقة هذا العام</small>
+          </div>
+          <div class="stat-card">
+            <span>حالة النظام</span>
+            <strong class="online">نشط</strong>
+            <small>جاهز للعمل</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="search-section" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SMART SEARCH</p>
+            <h2>البحث عن وثيقة</h2>
+          </div>
+        </div>
+
+        <div class="search-area">
+          <input id="search" type="text"
+            placeholder="ابحث برقم الوثيقة أو عنوانها..."
+            oninput="searchDocs()">
+
+          <input id="dateSearch" type="date"
+            min="2020-01-01" onchange="searchDocs()">
+
+          <button class="primary-btn" onclick="searchDocs()">بحث</button>
+        </div>
+      </section>
+
+      <section id="documents" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DOCUMENT DATABASE</p>
+            <h2>الوثائق المحفوظة</h2>
+          </div>
+          <button class="secondary-btn" onclick="openModal()">+ إضافة</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الوثيقة</th>
+                <th>عنوان الوثيقة</th>
+                <th>التاريخ</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
+            <tbody id="results">
+              <tr>
+                <td colspan="4" class="empty">لا توجد وثائق حالياً</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="activity" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACTIVITY LOG</p>
+            <h2>آخر النشاطات</h2>
+          </div>
+        </div>
+        <div id="activityList" class="activity-list">
+          <p class="empty">لا توجد نشاطات بعد.</p>
+        </div>
+      </section>
+    </main>
   </div>
-  <button class="primary-btn" onclick="openModal()">+ إضافة وثيقة</button>
- </div>
 
- <div class="workspace">
-  <section class="panel welcome-panel">
-   <div style="color:#b69bdf;font-size:12px">WELCOME TO YOUR DIGITAL ARCHIVE</div>
-   <h1 style="font-size:27px;margin:15px 0">ذاكرتك الرقمية، <span style="color:#ae85ff">بأمان.</span></h1>
-   <p style="color:var(--muted);font-size:13px;line-height:1.9">نظام VAULTRA لتنظيم الوثائق وإدارتها والبحث عنها بسهولة.</p>
-  </section>
+  <div id="documentModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <p class="eyebrow">NEW DOCUMENT</p>
+      <h2>إضافة وثيقة جديدة</h2>
 
-  <section class="stats-grid">
-   <div class="panel"><div class="stat-label">إجمالي الوثائق</div><div class="stat-number" id="total">0</div></div>
-   <div class="panel"><div class="stat-label">التصنيفات</div><div class="stat-number">0</div></div>
-   <div class="panel"><div class="stat-label">الأقسام</div><div class="stat-number">0</div></div>
-   <div class="panel"><div class="stat-label">الموظفون</div><div class="stat-number">0</div></div>
-  </section>
+      <label for="docTitle">عنوان الوثيقة</label>
+      <input id="docTitle" type="text" placeholder="أدخل عنوان الوثيقة">
 
-  <section class="panel" id="documents">
-   <div class="section-heading">
-    <h2>البحث في الأرشيف</h2>
-   </div>
-   <div class="searchbar">
-    <input id="search" placeholder="رقم الوثيقة أو عنوانها...">
-    <input id="dateSearch" type="date" min="2020-01-01">
-    <button class="primary-btn" onclick="searchDocs()">بحث</button>
-   </div>
-   <div id="results" class="empty">لا توجد وثائق مضافة حتى الآن.</div>
-  </section>
+      <label for="docNumber">رقم الوثيقة</label>
+      <input id="docNumber" type="text" placeholder="أدخل رقم الوثيقة">
 
-  <section>
-   <div class="section-heading"><h2>الوصول السريع</h2></div>
-   <div class="quick-grid">
-    <button class="quick-item" onclick="openModal()"><span>＋</span>إضافة وثيقة</button>
-    <button class="quick-item" onclick="alert('قسم التصنيفات قيد التطوير')"><span>▦</span>التصنيفات</button>
-    <button class="quick-item" onclick="alert('قسم الموظفين قيد التطوير')"><span>♙</span>إدارة الموظفين</button>
-   </div>
-  </section>
+      <label for="docDate">تاريخ الوثيقة</label>
+      <input id="docDate" type="date" min="2020-01-01">
 
-  <section class="panel" id="activity">
-   <h2 style="font-size:17px;margin-bottom:15px">آخر النشاطات</h2>
-   <div id="activityList" class="empty">لا توجد نشاطات حتى الآن.</div>
-  </section>
- </div>
-</main>
-</div>
-
-<div class="modal" id="docModal">
- <div class="modal-content">
-  <h2>إضافة وثيقة جديدة</h2>
-  <label>عنوان الوثيقة<input id="docTitle" placeholder="عنوان الوثيقة"></label>
-  <label>رقم الوثيقة<input id="docNumber" placeholder="رقم الوثيقة"></label>
-  <label>تاريخ الوثيقة<input id="docDate" type="date" min="2020-01-01"></label>
-  <div class="modal-actions">
-   <button class="primary-btn" onclick="saveDoc()">حفظ</button>
-   <button class="quick-item" onclick="closeModal()">إلغاء</button>
+      <button class="primary-btn full-btn" onclick="saveDoc()">
+        حفظ الوثيقة
+      </button>
+    </div>
   </div>
- </div>
-</div>
 
-<script>
-let documents=[];
-
-function openModal(){
- document.getElementById('docModal').classList.add('open');
-}
-function closeModal(){
- document.getElementById('docModal').classList.remove('open');
-}
-function saveDoc(){
- const title=document.getElementById('docTitle').value.trim();
- const number=document.getElementById('docNumber').value.trim();
- const date=document.getElementById('docDate').value;
- if(!title||!number||!date){
-  alert('يرجى ملء جميع البيانات');
-  return;
- }
- if(date<'2020-01-01'){
-  alert('التاريخ يجب أن يكون من سنة 2020 فما بعد');
-  return;
- }
- documents.push({title,number,date});
- document.getElementById('total').textContent=documents.length;
- document.getElementById('activityList').textContent='تمت إضافة الوثيقة: '+title;
- closeModal();
- document.getElementById('docTitle').value='';
- document.getElementById('docNumber').value='';
- document.getElementById('docDate').value='';
- searchDocs();
-}
-function searchDocs(){
- const q=document.getElementById('search').value.trim().toLowerCase();
- const date=document.getElementById('dateSearch').value;
- const found=documents.filter(d=>
-  (d.title.toLowerCase().includes(q)||d.number.toLowerCase().includes(q))&&
-  (!date||d.date===date)
- );
- const results=document.getElementById('results');
- results.innerHTML=found.length?
-  found.map(d=>`<div class="doc-row"><span>${escapeHTML(d.title)}<br><small>${escapeHTML(d.number)}</small></span><small>${d.date}</small></div>`).join(''):
-  '<div class="empty">لا توجد نتائج مطابقة.</div>';
-}
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
