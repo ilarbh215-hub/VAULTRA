@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
 
+/* ==========================================
+   VAULTRA - VARIABLES
+========================================== */
+
 :root {
   --bg: #080710;
   --panel: #110e1c;
@@ -25,10 +29,15 @@ html {
 
 body {
   min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+
   background:
     radial-gradient(ellipse at 80% 0%, rgba(112,55,190,.16), transparent 45%),
     radial-gradient(ellipse at 0% 80%, rgba(50,80,200,.08), transparent 40%),
     var(--bg);
+
   color: var(--text);
   font-family: 'Cairo', 'Inter', sans-serif;
 }
@@ -47,21 +56,90 @@ a {
   text-decoration: none;
 }
 
+/* ==========================================
+   COSMIC BACKGROUND - MOVING STARS
+========================================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 30% 70%, #a77aff 50%, transparent 100%),
+    radial-gradient(1px 1px at 60% 40%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 15%, #6598ff 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 45% 90%, #a77aff 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 55%, #6598ff 50%, transparent 100%);
+
+  background-size: 280px 280px;
+  animation: cosmicStars 35s linear infinite;
+  opacity: .65;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(135,65,255,.13), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(55,105,255,.12), transparent 40%);
+
+  animation: cosmicGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes cosmicStars {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 280px 560px;
+  }
+}
+
+@keyframes cosmicGlow {
+  from {
+    opacity: .4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   APP LAYOUT
+========================================== */
+
 .app {
   display: flex;
   min-height: 100vh;
+  position: relative;
 }
 
-/* SIDEBAR */
+/* ==========================================
+   SIDEBAR
+========================================== */
 
 .sidebar {
   width: 250px;
   flex-shrink: 0;
   padding: 30px 20px;
-  background: rgba(14,11,23,.96);
+
+  background: rgba(14,11,23,.92);
+  backdrop-filter: blur(15px);
+
   border-left: 1px solid var(--border);
+
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .logo {
@@ -102,13 +180,18 @@ a {
 .sidebar nav a:hover,
 .sidebar nav a.active {
   color: white;
+
   background: linear-gradient(
     90deg,
     rgba(133,77,230,.23),
     rgba(68,106,255,.08)
   );
+
   border: 1px solid var(--border);
-  box-shadow: 0 0 20px rgba(126,72,220,.08);
+
+  box-shadow:
+    0 0 15px rgba(126,72,220,.12),
+    inset 0 0 12px rgba(126,72,220,.05);
 }
 
 .sidebar-footer {
@@ -123,7 +206,9 @@ a {
   margin-top: 8px;
 }
 
-/* MAIN */
+/* ==========================================
+   MAIN CONTENT
+========================================== */
 
 .main-content {
   flex: 1;
@@ -170,20 +255,26 @@ a {
   box-shadow: 0 0 10px #5ce39a;
 }
 
-/* HERO */
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
   position: relative;
   overflow: hidden;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+
   padding: 35px;
   min-height: 220px;
   margin-bottom: 22px;
+
   border: 1px solid var(--border);
   border-radius: 18px;
+
   background:
     radial-gradient(circle at 15% 50%, rgba(103,65,220,.23), transparent 35%),
     linear-gradient(120deg,#19112d,#11142a);
@@ -215,7 +306,9 @@ a {
   text-shadow: 0 0 35px rgba(155,101,255,.4);
 }
 
-/* BUTTONS */
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .primary-btn {
   border: 0;
@@ -224,13 +317,21 @@ a {
   color: white;
   font-weight: 700;
   font-size: 12px;
+
   background: linear-gradient(110deg,#8950d9,#426cf5);
-  box-shadow: 0 5px 20px rgba(112,70,220,.25);
+
+  box-shadow:
+    0 0 12px rgba(155,101,255,.35),
+    0 0 25px rgba(71,124,255,.15);
 }
 
 .primary-btn:hover {
   filter: brightness(1.2);
   transform: translateY(-2px);
+
+  box-shadow:
+    0 0 18px rgba(155,101,255,.65),
+    0 0 35px rgba(71,124,255,.35);
 }
 
 .secondary-btn {
@@ -244,6 +345,7 @@ a {
 
 .secondary-btn:hover {
   background: rgba(155,101,255,.22);
+  box-shadow: 0 0 15px rgba(155,101,255,.2);
 }
 
 .delete-btn {
@@ -264,7 +366,9 @@ a {
   margin-top: 20px;
 }
 
-/* STATISTICS */
+/* ==========================================
+   STATISTICS
+========================================== */
 
 .stats {
   display: grid;
@@ -275,15 +379,16 @@ a {
 
 .stat-card {
   padding: 22px;
-  background: linear-gradient(145deg,rgba(27,20,42,.94),rgba(15,12,25,.96));
+
+  background: linear-gradient(
+    145deg,
+    rgba(27,20,42,.94),
+    rgba(15,12,25,.96)
+  );
+
   border: 1px solid var(--border);
   border-radius: 14px;
-  transition: .25s;
-}
-
-.stat-card:hover {
-  border-color: rgba(155,101,255,.4);
-  transform: translateY(-3px);
+  transition: .35s;
 }
 
 .stat-card span {
@@ -296,6 +401,7 @@ a {
   font-family: 'Inter', sans-serif;
   font-size: 29px;
   margin-top: 12px;
+
   background: linear-gradient(90deg,#c6a0ff,#6598ff);
   -webkit-background-clip: text;
   background-clip: text;
@@ -314,14 +420,22 @@ a {
   background: none;
 }
 
-/* PANELS */
+/* ==========================================
+   PANELS
+========================================== */
 
 .panel {
-  background: linear-gradient(145deg,rgba(27,20,42,.94),rgba(15,12,25,.96));
+  background: linear-gradient(
+    145deg,
+    rgba(27,20,42,.94),
+    rgba(15,12,25,.96)
+  );
+
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 23px;
   margin-bottom: 22px;
+
   box-shadow: 0 10px 40px rgba(0,0,0,.2);
 }
 
@@ -337,7 +451,9 @@ a {
   font-size: 18px;
 }
 
-/* SEARCH */
+/* ==========================================
+   SEARCH
+========================================== */
 
 .search-area {
   display: grid;
@@ -348,9 +464,11 @@ a {
 input {
   width: 100%;
   min-width: 0;
+
   background: #0c0915;
   border: 1px solid var(--border);
   border-radius: 10px;
+
   padding: 13px 15px;
   color: white;
   outline: none;
@@ -367,7 +485,9 @@ input:focus {
   box-shadow: 0 0 15px rgba(155,101,255,.15);
 }
 
-/* TABLE */
+/* ==========================================
+   DOCUMENT TABLE
+========================================== */
 
 .table-wrap {
   width: 100%;
@@ -398,8 +518,12 @@ th, td {
   border-bottom: 1px solid var(--border);
 }
 
+tbody tr {
+  transition: .2s;
+}
+
 tbody tr:hover {
-  background: rgba(155,101,255,.045);
+  background: rgba(155,101,255,.07);
 }
 
 .empty {
@@ -409,7 +533,9 @@ tbody tr:hover {
   font-size: 12px;
 }
 
-/* ACTIVITY */
+/* ==========================================
+   ACTIVITY
+========================================== */
 
 .activity-list {
   display: flex;
@@ -419,6 +545,7 @@ tbody tr:hover {
 
 .activity-item {
   padding: 14px;
+
   background: rgba(155,101,255,.05);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -436,15 +563,19 @@ tbody tr:hover {
   font-size: 10px;
 }
 
-/* MODAL */
+/* ==========================================
+   MODAL
+========================================== */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
+
   background: rgba(0,0,0,.78);
   backdrop-filter: blur(8px);
+
   justify-content: center;
   align-items: center;
   padding: 18px;
@@ -459,10 +590,15 @@ tbody tr:hover {
   width: 100%;
   max-width: 430px;
   padding: 30px;
+
   border-radius: 18px;
   background: #151020;
+
   border: 1px solid rgba(155,101,255,.3);
-  box-shadow: 0 0 50px rgba(90,50,180,.15);
+
+  box-shadow:
+    0 0 25px rgba(155,101,255,.12),
+    0 0 50px rgba(90,50,180,.15);
 }
 
 .modal-content h2 {
@@ -491,7 +627,82 @@ tbody tr:hover {
   color: white;
 }
 
-/* RESPONSIVE */
+/* ==========================================
+   NEON FRAME LIGHT EFFECTS
+========================================== */
+
+.panel,
+.stat-card,
+.hero,
+.modal-content {
+  overflow: hidden;
+  isolation: isolate;
+
+  box-shadow:
+    0 0 12px rgba(155,101,255,.10),
+    0 0 25px rgba(71,124,255,.06),
+    inset 0 0 18px rgba(155,101,255,.04);
+
+  transition: .35s ease;
+}
+
+/* Moving light on the top border */
+
+.panel::before,
+.stat-card::before,
+.hero::before,
+.modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 65%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9b65ff,
+    #55aaff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #9b65ff;
+
+  animation: neonLight 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes neonLight {
+  0% {
+    left: -120%;
+  }
+
+  100% {
+    left: 160%;
+  }
+}
+
+/* Hover glow */
+
+.panel:hover,
+.stat-card:hover,
+.hero:hover {
+  border-color: rgba(125,145,255,.8);
+
+  box-shadow:
+    0 0 15px rgba(155,101,255,.28),
+    0 0 35px rgba(71,124,255,.16),
+    inset 0 0 20px rgba(155,101,255,.08);
+
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media(max-width: 900px) {
   .sidebar {
@@ -598,5 +809,20 @@ tbody tr:hover {
 
   .modal-content {
     padding: 24px 19px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
