@@ -1,289 +1,311 @@
 
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080710">
-  <title>VAULTRA | Smart Archive System</title>
+  <title>VAULTRA | Digital Archive</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="app">
+<div class="app-container">
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-
-    <div class="logo">VAULTRA<span>.</span></div>
-    <p class="subtitle">SMART ARCHIVE SYSTEM</p>
-
-    <nav>
-      <a href="#dashboard" class="active">⌂ Tableau de bord</a>
-      <a href="#documents">▤ Documents</a>
-      <a href="#search-section">⌕ Recherche intelligente</a>
-      <a href="#boxes">▣ Boîtes d'archives</a>
-      <a href="#folders">▤ Dossiers</a>
-      <a href="#structure">⌘ Structure d'archive</a>
-      <a href="#activity">◷ Historique des activités</a>
-    </nav>
-
-    <div class="sidebar-footer">
-      <span>SECURE DIGITAL ARCHIVE</span>
-      <p>VAULTRA © 2026</p>
+    <div class="brand">
+      <div class="brand-logo">V</div>
+      <div>
+        <h2>VAULTRA</h2>
+        <span>Digital Archive System</span>
+      </div>
     </div>
 
+    <nav class="sidebar-nav">
+      <p class="nav-label">MENU PRINCIPAL</p>
+
+      <a href="#dashboard" class="nav-link active">
+        <span>⌂</span> Tableau de bord
+      </a>
+
+      <a href="#documents" class="nav-link">
+        <span>▤</span> Documents
+      </a>
+
+      <a href="#services" class="nav-link">
+        <span>▦</span> Services
+      </a>
+
+      <a href="#activities" class="nav-link">
+        <span>◷</span> Historique
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        Système opérationnel
+      </div>
+      <span class="sidebar-version">VAULTRA · Version 1.0</span>
+    </div>
   </aside>
+
 
   <!-- MAIN CONTENT -->
   <main class="main-content">
 
-    <!-- HEADER -->
+    <!-- TOPBAR -->
     <header class="topbar">
-
       <div>
-        <p class="welcome">Bienvenue sur</p>
-        <h1>Centre de gestion des archives</h1>
+        <p class="topbar-label">ESPACE DE GESTION</p>
+        <h2>Digital Archive</h2>
       </div>
 
-      <div class="status">
-        <span class="status-dot"></span>
-        Système opérationnel
-      </div>
-
+      <button class="primary-button" type="button" onclick="openModal()">
+        <span>＋</span> Ajouter un dossier
+      </button>
     </header>
 
+
     <!-- DASHBOARD -->
-    <section id="dashboard">
+    <section id="dashboard" class="dashboard-section">
 
       <div class="hero">
-
-        <div>
-          <p class="eyebrow">INTELLIGENT ARCHIVE MANAGEMENT</p>
-
-          <h2>Tous vos documents au même endroit.</h2>
-
+        <div class="hero-content">
+          <span class="hero-tag">ARCHIVE MANAGEMENT SYSTEM</span>
+          <h1>Bienvenue sur VAULTRA</h1>
           <p>
-            Organisez, recherchez et gérez vos documents numériques
-            depuis une seule plateforme.
+            Gérez, classez et retrouvez vos dossiers numériques
+            depuis un espace de travail centralisé.
           </p>
 
-          <button class="primary-btn" onclick="openModal()">
-            + Ajouter un document
+          <button class="hero-button" type="button" onclick="openModal()">
+            ＋ Nouveau dossier
           </button>
         </div>
 
-        <div class="hero-icon">▤</div>
-
+        <div class="hero-decoration">V</div>
       </div>
+
 
       <!-- STATISTICS -->
-      <div class="stats">
+      <div class="stats-grid">
 
         <div class="stat-card">
-          <span>Total des documents</span>
-          <strong id="total">0</strong>
-          <small>Documents enregistrés</small>
+          <div class="stat-icon">▤</div>
+          <p>Total des dossiers</p>
+          <h2 id="total">0</h2>
+          <span>Enregistrés dans le système</span>
         </div>
 
         <div class="stat-card">
-          <span>Documents de 2026</span>
-          <strong id="yearTotal">0</strong>
-          <small>Documents de cette année</small>
+          <div class="stat-icon">◷</div>
+          <p>Dossiers de cette année</p>
+          <h2 id="yearTotal">0</h2>
+          <span>Année 2026</span>
         </div>
 
         <div class="stat-card">
-          <span>État du système</span>
-          <strong class="online">Actif</strong>
-          <small>Interface opérationnelle</small>
+          <div class="stat-icon">▦</div>
+          <p>Services</p>
+          <h2 id="serviceTotal">10</h2>
+          <span>Services disponibles</span>
         </div>
 
       </div>
 
     </section>
 
-    <!-- SEARCH -->
-    <section id="search-section" class="panel">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">SMART SEARCH</p>
-          <h2>Recherche de documents</h2>
-        </div>
-      </div>
-
-      <div class="search-area">
-
-        <input
-          id="search"
-          type="text"
-          placeholder="Numéro du document ou intitulé..."
-          oninput="searchDocs()"
-        >
-
-        <input
-          id="dateSearch"
-          type="date"
-          min="2020-01-01"
-          onchange="searchDocs()"
-        >
-
-        <button class="primary-btn" onclick="searchDocs()">
-          Rechercher
-        </button>
-
-      </div>
-
-    </section>
 
     <!-- DOCUMENTS -->
-    <section id="documents" class="panel">
+    <section id="documents" class="content-section">
 
       <div class="section-heading">
-
         <div>
-          <p class="eyebrow">DOCUMENT DATABASE</p>
-          <h2>Documents archivés</h2>
+          <span class="section-subtitle">GESTION DOCUMENTAIRE</span>
+          <h2>Liste des dossiers</h2>
+          <p>Consultez et gérez les dossiers enregistrés.</p>
         </div>
 
-        <button class="secondary-btn" onclick="openModal()">
-          + Ajouter
+        <button class="secondary-button" type="button" onclick="openModal()">
+          ＋ Ajouter
         </button>
+      </div>
+
+
+      <!-- SEARCH AND FILTER -->
+      <div class="search-panel">
+
+        <div class="search-field">
+          <label for="search">Recherche</label>
+          <input
+            type="search"
+            id="search"
+            placeholder="Rechercher par numéro ou nom..."
+            oninput="searchDocs()"
+          >
+        </div>
+
+        <div class="search-field">
+          <label for="serviceFilter">Service</label>
+          <select id="serviceFilter" onchange="searchDocs()">
+            <option value="">Tous les services</option>
+            <option value="Ressources humaines">Ressources humaines</option>
+            <option value="Comptabilité">Comptabilité</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Juridique">Juridique</option>
+            <option value="MGX">MGX</option>
+            <option value="Gestion de stock">Gestion de stock</option>
+            <option value="Secrétariat">Secrétariat</option>
+            <option value="Archives">Archives</option>
+            <option value="Informatique">Informatique</option>
+            <option value="Investissement">Investissement</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label for="dateSearch">Date du dossier</label>
+          <input
+            type="date"
+            id="dateSearch"
+            min="2020-01-01"
+            onchange="searchDocs()"
+          >
+        </div>
 
       </div>
 
-      <div class="table-wrap">
 
-        <table>
-
+      <!-- DOCUMENT TABLE -->
+      <div class="table-container">
+        <table class="documents-table">
           <thead>
             <tr>
-              <th>Numéro du document</th>
-              <th>Intitulé</th>
-              <th>Date du document</th>
-              <th>Action</th>
+              <th>Numéro</th>
+              <th>Nom du dossier</th>
+              <th>Date</th>
+              <th>Service</th>
+              <th>Fichier</th>
+              <th>Actions</th>
             </tr>
           </thead>
 
           <tbody id="results">
-
             <tr>
-              <td colspan="4" class="empty">
-                Aucun document enregistré.
+              <td colspan="6" class="empty-state">
+                Aucun dossier enregistré pour le moment.
               </td>
             </tr>
-
           </tbody>
-
         </table>
-
       </div>
 
     </section>
 
-    <!-- ARCHIVE BOXES -->
-    <section id="boxes" class="panel">
+
+    <!-- SERVICES -->
+    <section id="services" class="content-section">
 
       <div class="section-heading">
         <div>
-          <p class="eyebrow">ARCHIVE STORAGE</p>
-          <h2>Boîtes d'archives</h2>
+          <span class="section-subtitle">ORGANISATION</span>
+          <h2>Services de l'entreprise</h2>
+          <p>Structure de classement des dossiers par service.</p>
         </div>
       </div>
 
-      <div class="stats">
+      <div class="services-grid">
 
-        <div class="stat-card">
-          <span>Gestion des boîtes</span>
-          <strong>▣</strong>
-          <small>Organisation des archives par boîte</small>
+        <div class="service-card">
+          <span>01</span>
+          <h3>Ressources humaines</h3>
+          <p>Gestion du personnel</p>
         </div>
 
-        <div class="stat-card">
-          <span>Classement</span>
-          <strong>⌘</strong>
-          <small>Regroupement des documents</small>
+        <div class="service-card">
+          <span>02</span>
+          <h3>Comptabilité</h3>
+          <p>Gestion comptable et financière</p>
         </div>
 
-      </div>
-
-      <p class="empty">
-        Module de gestion des boîtes en préparation.
-      </p>
-
-    </section>
-
-    <!-- FOLDERS -->
-    <section id="folders" class="panel">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">FOLDER MANAGEMENT</p>
-          <h2>Dossiers d'archives</h2>
-        </div>
-      </div>
-
-      <p class="empty">
-        Le classement des documents par dossiers sera disponible
-        dans une prochaine version.
-      </p>
-
-    </section>
-
-    <!-- ARCHIVE STRUCTURE -->
-    <section id="structure" class="panel">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">ARCHIVE ORGANIZATION</p>
-          <h2>Structure d'archive</h2>
-        </div>
-      </div>
-
-      <div class="stats">
-
-        <div class="stat-card">
-          <span>Documents</span>
-          <strong>▤</strong>
-          <small>Unité documentaire</small>
+        <div class="service-card">
+          <span>03</span>
+          <h3>Commerce</h3>
+          <p>Activités commerciales</p>
         </div>
 
-        <div class="stat-card">
-          <span>Dossiers</span>
-          <strong>▰</strong>
-          <small>Regroupement documentaire</small>
+        <div class="service-card">
+          <span>04</span>
+          <h3>Juridique</h3>
+          <p>Gestion juridique</p>
         </div>
 
-        <div class="stat-card">
-          <span>Boîtes</span>
-          <strong>▣</strong>
-          <small>Unité de conservation</small>
+        <div class="service-card">
+          <span>05</span>
+          <h3>MGX</h3>
+          <p>Classement des dossiers MGX</p>
+        </div>
+
+        <div class="service-card">
+          <span>06</span>
+          <h3>Gestion de stock</h3>
+          <p>Gestion des stocks</p>
+        </div>
+
+        <div class="service-card">
+          <span>07</span>
+          <h3>Secrétariat</h3>
+          <p>Gestion administrative</p>
+        </div>
+
+        <div class="service-card">
+          <span>08</span>
+          <h3>Archives</h3>
+          <p>Gestion des archives</p>
+        </div>
+
+        <div class="service-card">
+          <span>09</span>
+          <h3>Informatique</h3>
+          <p>Gestion informatique</p>
+        </div>
+
+        <div class="service-card">
+          <span>10</span>
+          <h3>Investissement</h3>
+          <p>Gestion des investissements</p>
         </div>
 
       </div>
 
     </section>
 
-    <!-- ACTIVITY LOG -->
-    <section id="activity" class="panel">
+
+    <!-- ACTIVITIES -->
+    <section id="activities" class="content-section">
 
       <div class="section-heading">
         <div>
-          <p class="eyebrow">ACTIVITY LOG</p>
+          <span class="section-subtitle">SUIVI DU SYSTÈME</span>
           <h2>Historique des activités</h2>
+          <p>Suivez les dernières opérations effectuées.</p>
         </div>
       </div>
 
-      <div id="activityList" class="activity-list">
-
-        <p class="empty">
-          Aucune activité enregistrée pour le moment.
-        </p>
-
+      <div class="activity-panel">
+        <div id="activityList">
+          <p class="empty-state">Aucune activité enregistrée.</p>
+        </div>
       </div>
 
     </section>
+
+    <footer class="main-footer">
+      <span>VAULTRA Digital Archive System</span>
+      <span>© 2026 · Tous droits réservés</span>
+    </footer>
 
   </main>
 
@@ -291,39 +313,101 @@
 
 
 <!-- ADD DOCUMENT MODAL -->
-<div id="documentModal" class="modal">
+<div class="modal" id="documentModal">
 
   <div class="modal-content">
 
-    <button class="close-btn" onclick="closeModal()">×</button>
+    <div class="modal-header">
+      <div>
+        <span class="section-subtitle">NOUVEL ENREGISTREMENT</span>
+        <h2>Ajouter un dossier</h2>
+        <p>Veuillez renseigner les informations du dossier.</p>
+      </div>
 
-    <p class="eyebrow">NEW DOCUMENT</p>
-    <h2>Ajouter un document</h2>
+      <button class="modal-close" type="button" onclick="closeModal()">
+        ×
+      </button>
+    </div>
 
-    <label for="docTitle">Intitulé du document</label>
-    <input
-      id="docTitle"
-      type="text"
-      placeholder="Saisir l'intitulé du document"
-    >
 
-    <label for="docNumber">Numéro du document</label>
-    <input
-      id="docNumber"
-      type="text"
-      placeholder="Saisir le numéro du document"
-    >
+    <form id="documentForm" onsubmit="saveDoc(event)">
 
-    <label for="docDate">Date du document</label>
-    <input
-      id="docDate"
-      type="date"
-      min="2020-01-01"
-    >
+      <div class="form-group">
+        <label for="docNumber">Numéro du dossier *</label>
+        <input
+          type="text"
+          id="docNumber"
+          placeholder="Ex : ARCH-2026-001"
+          required
+        >
+      </div>
 
-    <button class="primary-btn full-btn" onclick="saveDoc()">
-      Enregistrer le document
-    </button>
+      <div class="form-group">
+        <label for="docTitle">Nom du dossier *</label>
+        <input
+          type="text"
+          id="docTitle"
+          placeholder="Saisir le nom du dossier"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="docDate">Date du dossier *</label>
+        <input
+          type="date"
+          id="docDate"
+          min="2020-01-01"
+          max="2026-12-31"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="docService">Service concerné *</label>
+        <select id="docService" required>
+          <option value="">Sélectionner un service</option>
+          <option value="Ressources humaines">Ressources humaines</option>
+          <option value="Comptabilité">Comptabilité</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Juridique">Juridique</option>
+          <option value="MGX">MGX</option>
+          <option value="Gestion de stock">Gestion de stock</option>
+          <option value="Secrétariat">Secrétariat</option>
+          <option value="Archives">Archives</option>
+          <option value="Informatique">Informatique</option>
+          <option value="Investissement">Investissement</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="docFile">Fichier numérique</label>
+        <div class="file-upload">
+          <input
+            type="file"
+            id="docFile"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+          >
+          <p>Choisir un fichier depuis votre appareil</p>
+          <span>PDF, Word, Excel ou image</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="cancel-button"
+          onclick="closeModal()"
+        >
+          Annuler
+        </button>
+
+        <button type="submit" class="primary-button">
+          Enregistrer le dossier
+        </button>
+      </div>
+
+    </form>
 
   </div>
 
@@ -331,160 +415,6 @@
 
 
 <script src="script.js"></script>
-
-<script>
-/* VAULTRA INTERFACE FUNCTIONS */
-
-function openModal() {
-  document.getElementById("documentModal").style.display = "flex";
-}
-
-function closeModal() {
-  document.getElementById("documentModal").style.display = "none";
-}
-
-function saveDoc() {
-
-  const title = document.getElementById("docTitle").value.trim();
-  const number = document.getElementById("docNumber").value.trim();
-  const date = document.getElementById("docDate").value;
-
-  if (!title || !number || !date) {
-    alert("Veuillez remplir tous les champs.");
-    return;
-  }
-
-  if (date < "2020-01-01") {
-    alert("La date doit être à partir de 2020.");
-    return;
-  }
-
-  try {
-
-    if (!window.VAULTRA) {
-      alert("Le système d'archivage n'est pas disponible.");
-      return;
-    }
-
-    window.VAULTRA.addDocument({ title, number, date });
-
-    document.getElementById("docTitle").value = "";
-    document.getElementById("docNumber").value = "";
-    document.getElementById("docDate").value = "";
-
-    closeModal();
-    renderDocuments();
-
-    addActivity("Ajout du document : " + title);
-
-  } catch (error) {
-    alert(error.message);
-  }
-}
-
-
-function renderDocuments(data) {
-
-  const documents = data || window.VAULTRA.documents;
-  const results = document.getElementById("results");
-
-  if (!documents || documents.length === 0) {
-    results.innerHTML = `
-      <tr>
-        <td colspan="4" class="empty">
-          Aucun document trouvé.
-        </td>
-      </tr>
-    `;
-    updateStatistics();
-    return;
-  }
-
-  results.innerHTML = documents.map(doc => `
-    <tr>
-      <td>${escapeHTML(doc.number)}</td>
-      <td>${escapeHTML(doc.title)}</td>
-      <td>${escapeHTML(doc.date)}</td>
-      <td>—</td>
-    </tr>
-  `).join("");
-
-  updateStatistics();
-}
-
-
-function searchDocs() {
-
-  const query = document.getElementById("search").value.trim();
-  const date = document.getElementById("dateSearch").value;
-
-  const results = window.VAULTRA.searchDocuments({
-    query: query,
-    date: date
-  });
-
-  renderDocuments(results);
-}
-
-
-function updateStatistics() {
-
-  const documents = window.VAULTRA.documents || [];
-
-  document.getElementById("total").textContent = documents.length;
-
-  const currentYear = new Date().getFullYear().toString();
-
-  const yearTotal = documents.filter(doc =>
-    doc.date.startsWith(currentYear)
-  ).length;
-
-  document.getElementById("yearTotal").textContent = yearTotal;
-}
-
-
-function addActivity(message) {
-
-  const activityList = document.getElementById("activityList");
-
-  if (activityList.querySelector(".empty")) {
-    activityList.innerHTML = "";
-  }
-
-  const item = document.createElement("p");
-  item.textContent = message + " — " + new Date().toLocaleString("fr-FR");
-
-  activityList.prepend(item);
-}
-
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-
-/* INITIALIZATION */
-
-document.addEventListener("DOMContentLoaded", function() {
-
-  if (window.VAULTRA) {
-    renderDocuments();
-  }
-
-});
-
-document.getElementById("documentModal").addEventListener("click", function(event) {
-  if (event.target === this) {
-    closeModal();
-  }
-});
-</script>
 
 </body>
 </html>
