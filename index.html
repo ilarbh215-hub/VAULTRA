@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080710">
   <title>VAULTRA | Digital Archive</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Updated stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -15,6 +17,7 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
+
     <div class="brand">
       <div class="brand-logo">V</div>
       <div>
@@ -50,6 +53,7 @@
       </div>
       <span class="sidebar-version">VAULTRA · Version 1.0</span>
     </div>
+
   </aside>
 
 
@@ -58,6 +62,7 @@
 
     <!-- TOPBAR -->
     <header class="topbar">
+
       <div>
         <p class="topbar-label">ESPACE DE GESTION</p>
         <h2>Digital Archive</h2>
@@ -66,6 +71,7 @@
       <button class="primary-button" type="button" onclick="openModal()">
         <span>＋</span> Ajouter un dossier
       </button>
+
     </header>
 
 
@@ -73,9 +79,12 @@
     <section id="dashboard" class="dashboard-section">
 
       <div class="hero">
+
         <div class="hero-content">
           <span class="hero-tag">ARCHIVE MANAGEMENT SYSTEM</span>
+
           <h1>Bienvenue sur VAULTRA</h1>
+
           <p>
             Gérez, classez et retrouvez vos dossiers numériques
             depuis un espace de travail centralisé.
@@ -87,6 +96,7 @@
         </div>
 
         <div class="hero-decoration">V</div>
+
       </div>
 
 
@@ -104,7 +114,7 @@
           <div class="stat-icon">◷</div>
           <p>Dossiers de cette année</p>
           <h2 id="yearTotal">0</h2>
-          <span>Année 2026</span>
+          <span>Année en cours</span>
         </div>
 
         <div class="stat-card">
@@ -123,6 +133,7 @@
     <section id="documents" class="content-section">
 
       <div class="section-heading">
+
         <div>
           <span class="section-subtitle">GESTION DOCUMENTAIRE</span>
           <h2>Liste des dossiers</h2>
@@ -132,6 +143,7 @@
         <button class="secondary-button" type="button" onclick="openModal()">
           ＋ Ajouter
         </button>
+
       </div>
 
 
@@ -140,6 +152,7 @@
 
         <div class="search-field">
           <label for="search">Recherche</label>
+
           <input
             type="search"
             id="search"
@@ -150,6 +163,7 @@
 
         <div class="search-field">
           <label for="serviceFilter">Service</label>
+
           <select id="serviceFilter" onchange="searchDocs()">
             <option value="">Tous les services</option>
             <option value="Ressources humaines">Ressources humaines</option>
@@ -167,6 +181,7 @@
 
         <div class="search-field">
           <label for="dateSearch">Date du dossier</label>
+
           <input
             type="date"
             id="dateSearch"
@@ -180,7 +195,9 @@
 
       <!-- DOCUMENT TABLE -->
       <div class="table-container">
+
         <table class="documents-table">
+
           <thead>
             <tr>
               <th>Numéro</th>
@@ -199,7 +216,9 @@
               </td>
             </tr>
           </tbody>
+
         </table>
+
       </div>
 
     </section>
@@ -209,12 +228,15 @@
     <section id="services" class="content-section">
 
       <div class="section-heading">
+
         <div>
           <span class="section-subtitle">ORGANISATION</span>
           <h2>Services de l'entreprise</h2>
           <p>Structure de classement des dossiers par service.</p>
         </div>
+
       </div>
+
 
       <div class="services-grid">
 
@@ -287,11 +309,13 @@
     <section id="activities" class="content-section">
 
       <div class="section-heading">
+
         <div>
           <span class="section-subtitle">SUIVI DU SYSTÈME</span>
           <h2>Historique des activités</h2>
           <p>Suivez les dernières opérations effectuées.</p>
         </div>
+
       </div>
 
       <div class="activity-panel">
@@ -302,6 +326,8 @@
 
     </section>
 
+
+    <!-- FOOTER -->
     <footer class="main-footer">
       <span>VAULTRA Digital Archive System</span>
       <span>© 2026 · Tous droits réservés</span>
@@ -318,22 +344,30 @@
   <div class="modal-content">
 
     <div class="modal-header">
+
       <div>
         <span class="section-subtitle">NOUVEL ENREGISTREMENT</span>
         <h2>Ajouter un dossier</h2>
         <p>Veuillez renseigner les informations du dossier.</p>
       </div>
 
-      <button class="modal-close" type="button" onclick="closeModal()">
+      <button
+        class="modal-close"
+        type="button"
+        onclick="closeModal()"
+      >
         ×
       </button>
+
     </div>
 
 
+    <!-- DOCUMENT FORM -->
     <form id="documentForm" onsubmit="saveDoc(event)">
 
       <div class="form-group">
         <label for="docNumber">Numéro du dossier *</label>
+
         <input
           type="text"
           id="docNumber"
@@ -342,8 +376,10 @@
         >
       </div>
 
+
       <div class="form-group">
         <label for="docTitle">Nom du dossier *</label>
+
         <input
           type="text"
           id="docTitle"
@@ -352,8 +388,10 @@
         >
       </div>
 
+
       <div class="form-group">
         <label for="docDate">Date du dossier *</label>
+
         <input
           type="date"
           id="docDate"
@@ -363,37 +401,80 @@
         >
       </div>
 
+
       <div class="form-group">
         <label for="docService">Service concerné *</label>
+
         <select id="docService" required>
+
           <option value="">Sélectionner un service</option>
-          <option value="Ressources humaines">Ressources humaines</option>
-          <option value="Comptabilité">Comptabilité</option>
-          <option value="Commerce">Commerce</option>
-          <option value="Juridique">Juridique</option>
-          <option value="MGX">MGX</option>
-          <option value="Gestion de stock">Gestion de stock</option>
-          <option value="Secrétariat">Secrétariat</option>
-          <option value="Archives">Archives</option>
-          <option value="Informatique">Informatique</option>
-          <option value="Investissement">Investissement</option>
+
+          <option value="Ressources humaines">
+            Ressources humaines
+          </option>
+
+          <option value="Comptabilité">
+            Comptabilité
+          </option>
+
+          <option value="Commerce">
+            Commerce
+          </option>
+
+          <option value="Juridique">
+            Juridique
+          </option>
+
+          <option value="MGX">
+            MGX
+          </option>
+
+          <option value="Gestion de stock">
+            Gestion de stock
+          </option>
+
+          <option value="Secrétariat">
+            Secrétariat
+          </option>
+
+          <option value="Archives">
+            Archives
+          </option>
+
+          <option value="Informatique">
+            Informatique
+          </option>
+
+          <option value="Investissement">
+            Investissement
+          </option>
+
         </select>
       </div>
 
+
       <div class="form-group">
         <label for="docFile">Fichier numérique</label>
+
         <div class="file-upload">
+
           <input
             type="file"
             id="docFile"
             accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
           >
+
           <p>Choisir un fichier depuis votre appareil</p>
           <span>PDF, Word, Excel ou image</span>
+
         </div>
+
       </div>
 
+
+      <!-- FORM ACTIONS -->
       <div class="modal-actions">
+
         <button
           type="button"
           class="cancel-button"
@@ -405,6 +486,7 @@
         <button type="submit" class="primary-button">
           Enregistrer le dossier
         </button>
+
       </div>
 
     </form>
@@ -414,7 +496,8 @@
 </div>
 
 
-<script src="script.js"></script>
+<!-- JAVASCRIPT -->
+<script src="script.js?v=2"></script>
 
 </body>
 </html>
