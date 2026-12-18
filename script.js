@@ -1,230 +1,585 @@
 
 /* =================================
-   VAULTRA - Smart Archive System
+   VAULTRA - DOCUMENT MANAGEMENT
 ================================= */
 
-const VAULTRA = {
-  documents: JSON.parse(localStorage.getItem("vaultra_documents")) || [],
-  activities: JSON.parse(localStorage.getItem("vaultra_activities")) || [],
+const DOC_KEY = "vaultra_documents";
+const ACT_KEY = "vaultra_activities";
+const DB_NAME = "vaultra_files";
 
-  save() {
-    localStorage.setItem(
-      "vaultra_documents",
-      JSON.stringify(this.documents)
-    );
+const SERVICES = [
+  "Ressources humaines",
+  "Comptabilité",
+  "Commerce",
+  "Juridique",
+  "MGX",
+  "Gestion de stock",
+  "Secrétariat",
+  "Archives",
+  "Informatique",
+  "Investissement"
+];
 
-    localStorage.setItem(
-      "vaultra_activities",
-      JSON.stringify(this.activities)
-    );
-  },
+let documents = [];
+let activities = [];
+let db = null;
 
-  addActivity(message) {
-    this.activities.unshift({
-      message,
-      date: new Date().toLocaleString("ar-DZ")
-    });
 
-    this.activities = this.activities.slice(0, 10);
-    this.save();
-    this.renderActivities();
-  },
+/* =================================
+   LOAD AND SAVE DATA
+================================= */
 
-  addDocument(data) {
-    const title = data.title.trim();
-    const number = data.number.trim();
-    const date = data.date;
+function loadData() {
+  try {
+    documents = JSON.parse(localStorage.getItem(DOC_KEY)) || [];
+    activities = JSON.parse(localStorage.getItem(ACT_KEY)) || [];
+  } catch (error) {
+    documents = [];
+    activities = [];
+  }
+}
 
-    if (!title || !number || !date) {
-      throw new Error("يرجى إدخال جميع بيانات الوثيقة");
-    }
+function saveData() {
+  localStorage.setItem(DOC_KEY, JSON.stringify(documents));
+  localStorage.setItem(ACT_KEY, JSON.stringify(activities));
+}
 
-    if (date < "2020-01-01") {
-      throw new Error("التاريخ يجب أن يكون من 2020 فما بعد");
-    }
 
-    const duplicate = this.documents.some(
-      doc => doc.number.toLowerCase() === number.toLowerCase()
-    );
+/* =================================
+   DATABASE FOR ATTACHMENTS
+================================= */
 
-    if (duplicate) {
-      throw new Error("رقم الوثيقة موجود مسبقاً");
-    }
+function initDatabase() {
+  return new Promise(function(resolve, reject) {
+    const request = indexedDB.open(DB_NAME, 1);
 
-    const document = {
-      id: crypto.randomUUID(),
-      title,
-      number,
-      date,
-      createdAt: new Date().toISOString()
+    request.onupgradeneeded = function(event) {
+      const database = event.target.result;
+
+      if (!database.objectStoreNames.contains("files")) {
+        database.createObjectStore("files", { keyPath: "id" });
+      }
     };
 
-    this.documents.push(document);
-    this.save();
-    this.addActivity("تمت إضافة الوثيقة: " + title);
-
-    this.render();
-    return document;
-  },
-
-  deleteDocument(id) {
-    const document = this.documents.find(doc => doc.id === id);
-
-    if (!document) return;
-
-    this.documents = this.documents.filter(doc => doc.id !== id);
-    this.save();
-
-    this.addActivity("تم حذف الوثيقة: " + document.title);
-    this.render();
-  },
-
-  searchDocuments({ query = "", date = "" } = {}) {
-    query = query.trim().toLowerCase();
-
-    return this.documents.filter(doc => {
-      const matchesQuery =
-        doc.title.toLowerCase().includes(query) ||
-        doc.number.toLowerCase().includes(query);
-
-      const matchesDate = !date || doc.date === date;
-
-      return matchesQuery && matchesDate;
-    });
-  },
-
-  getStatistics() {
-    return {
-      totalDocuments: this.documents.length,
-      yearDocuments: this.documents.filter(
-        doc => doc.date.startsWith("2026")
-      ).length
+    request.onsuccess = function(event) {
+      db = event.target.result;
+      resolve();
     };
-  },
 
-  renderDocuments(list = this.documents) {
-    const results = document.getElementById("results");
-    if (!results) return;
+    request.onerror = function() {
+      reject(request.error);
+    };
+  });
+}
 
-    if (list.length === 0) {
-      results.innerHTML = `
-        <tr>
-          <td colspan="4" class="empty">
-            لا توجد وثائق مطابقة
-          </td>
-        </tr>
-      `;
+function saveFile(id, file) {
+  return new Promise(function(resolve, reject) {
+    const transaction = db.transaction("files", "readwrite");
+    const store = transaction.objectStore("files");
+
+    store.put({
+      id: id,
+      name: file.name,
+      blob: file
+    });
+
+    transaction.oncomplete = function() {
+      resolve();
+    };
+
+    transaction.onerror = function() {
+      reject(transaction.error);
+    };
+  });
+}
+
+function getFile(id) {
+  return new Promise(function(resolve, reject) {
+    const transaction = db.transaction("files", "readonly");
+    const request = transaction.objectStore("files").get(id);
+
+    request.onsuccess = function() {
+      resolve(request.result);
+    };
+
+    request.onerror = function() {
+      reject(request.error);
+    };
+  });
+}
+
+function removeFile(id) {
+  return new Promise(function(resolve, reject) {
+    if (!db || !id) {
+      resolve();
       return;
     }
 
-    results.innerHTML = list.map(doc => `
-      <tr>
-        <td>${this.escapeHTML(doc.number)}</td>
-        <td>${this.escapeHTML(doc.title)}</td>
-        <td>${this.escapeHTML(doc.date)}</td>
-        <td>
-          <button class="delete-btn"
-            onclick="VAULTRA.deleteDocument('${doc.id}')">
-            حذف
-          </button>
-        </td>
-      </tr>
-    `).join("");
-  },
+    const transaction = db.transaction("files", "readwrite");
+    transaction.objectStore("files").delete(id);
 
-  renderStatistics() {
-    const stats = this.getStatistics();
+    transaction.oncomplete = function() {
+      resolve();
+    };
 
-    const total = document.getElementById("total");
-    const yearTotal = document.getElementById("yearTotal");
+    transaction.onerror = function() {
+      reject(transaction.error);
+    };
+  });
+}
 
-    if (total) total.textContent = stats.totalDocuments;
-    if (yearTotal) yearTotal.textContent = stats.yearDocuments;
-  },
 
-  renderActivities() {
-    const list = document.getElementById("activityList");
-    if (!list) return;
+/* =================================
+   HELPERS
+================================= */
 
-    if (this.activities.length === 0) {
-      list.innerHTML = '<p class="empty">لا توجد نشاطات بعد.</p>';
-      return;
-    }
+function createId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).substring(2, 9);
+}
 
-    list.innerHTML = this.activities.map(activity => `
-      <div class="activity-item">
-        <p>${this.escapeHTML(activity.message)}</p>
-        <small>${this.escapeHTML(activity.date)}</small>
-      </div>
-    `).join("");
-  },
-
-  render() {
-    this.renderDocuments();
-    this.renderStatistics();
-    this.renderActivities();
-  },
-
-  escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
+function safeText(value) {
+  return String(value || "").replace(/[&<>"']/g, function(char) {
+    const map = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
-  }
-};
+      "'": "&#39;"
+    };
 
-/* Modal */
+    return map[char];
+  });
+}
+
+function formatDate(date) {
+  if (!date) return "-";
+
+  const parts = date.split("-");
+  return parts.length === 3
+    ? parts[2] + "/" + parts[1] + "/" + parts[0]
+    : date;
+}
+
+function validDate(date) {
+  const today = new Date().toISOString().slice(0, 10);
+  return date >= "2020-01-01" && date <= today;
+}
+
+function formatSize(bytes) {
+  if (!bytes) return "";
+
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+
+  return (bytes / 1048576).toFixed(2) + " MB";
+}
+
+
+/* =================================
+   ACTIVITIES
+================================= */
+
+function addActivity(message) {
+  activities.unshift({
+    id: createId(),
+    message: message,
+    date: new Date().toLocaleString("fr-FR")
+  });
+
+  activities = activities.slice(0, 100);
+
+  saveData();
+  renderActivities();
+}
+
+
+/* =================================
+   MODAL
+================================= */
 
 function openModal() {
-  document.getElementById("documentModal").classList.add("show");
+  const modal = document.getElementById("documentModal");
+  const form = document.getElementById("documentForm");
+
+  if (!modal) return;
+
+  if (form) form.reset();
+
+  updateFileName();
+  modal.classList.add("show");
 }
 
 function closeModal() {
-  document.getElementById("documentModal").classList.remove("show");
-}
+  const modal = document.getElementById("documentModal");
 
-/* Save document */
-
-function saveDoc() {
-  const title = document.getElementById("docTitle").value;
-  const number = document.getElementById("docNumber").value;
-  const date = document.getElementById("docDate").value;
-
-  try {
-    VAULTRA.addDocument({ title, number, date });
-
-    document.getElementById("docTitle").value = "";
-    document.getElementById("docNumber").value = "";
-    document.getElementById("docDate").value = "";
-
-    closeModal();
-    alert("تم حفظ الوثيقة بنجاح");
-  } catch (error) {
-    alert(error.message);
+  if (modal) {
+    modal.classList.remove("show");
   }
 }
 
-/* Search */
 
-function searchDocs() {
-  const query = document.getElementById("search").value;
-  const date = document.getElementById("dateSearch").value;
+/* =================================
+   FILE INPUT
+================================= */
 
-  const results = VAULTRA.searchDocuments({ query, date });
-  VAULTRA.renderDocuments(results);
+function updateFileName() {
+  const input = document.getElementById("docFile");
+  const box = document.querySelector(".file-upload");
+
+  if (!input || !box) return;
+
+  let label = box.querySelector(".selected-file");
+
+  if (!label) {
+    label = document.createElement("p");
+    label.className = "selected-file";
+    box.appendChild(label);
+  }
+
+  label.textContent = input.files.length
+    ? "Fichier sélectionné : " + input.files[0].name
+    : "";
 }
 
-/* Start system */
 
-document.addEventListener("DOMContentLoaded", () => {
-  VAULTRA.render();
+/* =================================
+   ADD DOCUMENT
+================================= */
+
+async function saveDoc(event) {
+  if (event) event.preventDefault();
+
+  const number = document.getElementById("docNumber").value.trim();
+  const title = document.getElementById("docTitle").value.trim();
+  const date = document.getElementById("docDate").value;
+  const service = document.getElementById("docService").value;
+  const input = document.getElementById("docFile");
+  const file = input.files[0];
+
+  if (!number || !title || !date || !service) {
+    alert("Veuillez remplir tous les champs obligatoires.");
+    return;
+  }
+
+  if (!validDate(date)) {
+    alert("La date doit être comprise entre 2020 et aujourd'hui.");
+    return;
+  }
+
+  if (SERVICES.indexOf(service) === -1) {
+    alert("Service invalide.");
+    return;
+  }
+
+  const duplicate = documents.some(function(doc) {
+    return doc.number.toLowerCase() === number.toLowerCase();
+  });
+
+  if (duplicate) {
+    alert("Ce numéro de dossier existe déjà.");
+    return;
+  }
+
+  if (file) {
+    const extension = file.name.split(".").pop().toLowerCase();
+    const allowed = ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png"];
+
+    if (allowed.indexOf(extension) === -1) {
+      alert("Format de fichier non autorisé.");
+      return;
+    }
+
+    if (!db) {
+      alert("La base de données des fichiers n'est pas disponible. Rechargez la page.");
+      return;
+    }
+  }
+
+  const newDoc = {
+    id: createId(),
+    number: number,
+    title: title,
+    date: date,
+    service: service,
+    fileId: "",
+    fileName: "",
+    fileSize: 0
+  };
+
+  try {
+    if (file) {
+      newDoc.fileId = createId();
+
+      await saveFile(newDoc.fileId, file);
+
+      newDoc.fileName = file.name;
+      newDoc.fileSize = file.size;
+    }
+
+    documents.unshift(newDoc);
+    saveData();
+
+    addActivity("Ajout du dossier " + number + " - " + title + " (" + service + ")");
+
+    render();
+    closeModal();
+
+    alert("Dossier enregistré avec succès.");
+
+  } catch (error) {
+    console.error(error);
+    alert("Erreur lors de l'enregistrement du dossier.");
+  }
+}
+
+
+/* =================================
+   SEARCH
+================================= */
+
+function searchDocuments() {
+  const search = document.getElementById("search");
+  const date = document.getElementById("dateSearch");
+  const service = document.getElementById("serviceFilter");
+
+  const query = search ? search.value.toLowerCase().trim() : "";
+  const selectedDate = date ? date.value : "";
+  const selectedService = service ? service.value : "";
+
+  return documents.filter(function(doc) {
+    const text = (
+      doc.number + " " +
+      doc.title + " " +
+      doc.service
+    ).toLowerCase();
+
+    return text.indexOf(query) !== -1 &&
+      (!selectedDate || doc.date === selectedDate) &&
+      (!selectedService || doc.service === selectedService);
+  });
+}
+
+function searchDocs() {
+  renderDocuments(searchDocuments());
+}
+
+
+/* =================================
+   DELETE DOCUMENT
+================================= */
+
+async function deleteDocument(id) {
+  const doc = documents.find(function(item) {
+    return item.id === id;
+  });
+
+  if (!doc) return;
+
+  if (!confirm("Voulez-vous supprimer ce dossier ?")) return;
+
+  try {
+    if (doc.fileId) {
+      await removeFile(doc.fileId);
+    }
+
+    documents = documents.filter(function(item) {
+      return item.id !== id;
+    });
+
+    saveData();
+    addActivity("Suppression du dossier " + doc.number);
+
+    render();
+
+  } catch (error) {
+    alert("Impossible de supprimer le dossier.");
+  }
+}
+
+
+/* =================================
+   DOWNLOAD ATTACHMENT
+================================= */
+
+async function openDocumentFile(id) {
+  try {
+    const result = await getFile(id);
+
+    if (!result || !result.blob) {
+      alert("Fichier introuvable sur cet appareil.");
+      return;
+    }
+
+    const url = URL.createObjectURL(result.blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = result.name;
+    link.click();
+
+    setTimeout(function() {
+      URL.revokeObjectURL(url);
+    }, 30000);
+
+  } catch (error) {
+    alert("Impossible d'ouvrir le fichier.");
+  }
+}
+
+
+/* =================================
+   STATISTICS
+================================= */
+
+function renderStatistics() {
+  const total = document.getElementById("total");
+  const yearTotal = document.getElementById("yearTotal");
+  const serviceTotal = document.getElementById("serviceTotal");
+
+  const year = new Date().getFullYear();
+
+  if (total) total.textContent = documents.length;
+
+  if (yearTotal) {
+    yearTotal.textContent = documents.filter(function(doc) {
+      return doc.date.substring(0, 4) === String(year);
+    }).length;
+  }
+
+  if (serviceTotal) {
+    serviceTotal.textContent = SERVICES.length;
+  }
+}
+
+
+/* =================================
+   DOCUMENT TABLE
+================================= */
+
+function renderDocuments(list) {
+  const tbody = document.getElementById("results");
+
+  if (!tbody) return;
+
+  if (!list.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="6" class="empty-state">Aucun dossier trouvé.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(function(doc) {
+    let fileContent = '<span>Aucun fichier</span>';
+
+    if (doc.fileId) {
+      fileContent =
+        '<button type="button" onclick="openDocumentFile(\'' +
+        safeText(doc.fileId) +
+        '\')">Télécharger : ' +
+        safeText(doc.fileName) +
+        '</button><small>' + formatSize(doc.fileSize) + '</small>';
+    }
+
+    return `
+      <tr>
+        <td>${safeText(doc.number)}</td>
+        <td>${safeText(doc.title)}</td>
+        <td>${formatDate(doc.date)}</td>
+        <td><span class="service-badge">${safeText(doc.service)}</span></td>
+        <td>${fileContent}</td>
+        <td>
+          <button type="button" class="delete-button"
+            onclick="deleteDocument('${safeText(doc.id)}')">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+
+/* =================================
+   ACTIVITY HISTORY
+================================= */
+
+function renderActivities() {
+  const container = document.getElementById("activityList");
+
+  if (!container) return;
+
+  if (!activities.length) {
+    container.innerHTML = '<p class="empty-state">Aucune activité enregistrée.</p>';
+    return;
+  }
+
+  container.innerHTML = activities.map(function(item) {
+    return `
+      <div class="activity-item">
+        <div class="activity-indicator"></div>
+        <div class="activity-details">
+          <p>${safeText(item.message)}</p>
+          <span>${safeText(item.date)}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+
+/* =================================
+   REFRESH
+================================= */
+
+function render() {
+  renderStatistics();
+  renderDocuments(searchDocuments());
+  renderActivities();
+}
+
+
+/* =================================
+   START VAULTRA
+================================= */
+
+document.addEventListener("DOMContentLoaded", async function() {
+  loadData();
+
+  try {
+    await initDatabase();
+  } catch (error) {
+    console.error("Database error:", error);
+  }
+
+  const fileInput = document.getElementById("docFile");
+
+  if (fileInput) {
+    fileInput.addEventListener("change", updateFileName);
+  }
+
+  const modal = document.getElementById("documentModal");
+
+  if (modal) {
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeModal();
+  });
+
+  render();
 });
 
-window.VAULTRA = VAULTRA;
+
+/* =================================
+   GLOBAL FUNCTIONS
+================================= */
+
 window.openModal = openModal;
 window.closeModal = closeModal;
 window.saveDoc = saveDoc;
 window.searchDocs = searchDocs;
+window.deleteDocument = deleteDocument;
+window.openDocumentFile = openDocumentFile;
