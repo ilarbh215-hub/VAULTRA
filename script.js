@@ -34,6 +34,10 @@ function loadData() {
   try {
     documents = JSON.parse(localStorage.getItem(DOC_KEY)) || [];
     activities = JSON.parse(localStorage.getItem(ACT_KEY)) || [];
+
+    if (!Array.isArray(documents)) documents = [];
+    if (!Array.isArray(activities)) activities = [];
+
   } catch (error) {
     documents = [];
     activities = [];
@@ -80,13 +84,21 @@ function updateNextDocumentNumber() {
 
 function initDatabase() {
   return new Promise(function(resolve, reject) {
+
+    if (!window.indexedDB) {
+      reject(new Error("IndexedDB non disponible"));
+      return;
+    }
+
     const request = indexedDB.open(DB_NAME, 1);
 
     request.onupgradeneeded = function(event) {
       const database = event.target.result;
 
       if (!database.objectStoreNames.contains("files")) {
-        database.createObjectStore("files", { keyPath: "id" });
+        database.createObjectStore("files", {
+          keyPath: "id"
+        });
       }
     };
 
@@ -103,6 +115,12 @@ function initDatabase() {
 
 function saveFile(id, file) {
   return new Promise(function(resolve, reject) {
+
+    if (!db) {
+      reject(new Error("Database unavailable"));
+      return;
+    }
+
     const transaction = db.transaction("files", "readwrite");
     const store = transaction.objectStore("files");
 
@@ -124,6 +142,12 @@ function saveFile(id, file) {
 
 function getFile(id) {
   return new Promise(function(resolve, reject) {
+
+    if (!db) {
+      reject(new Error("Database unavailable"));
+      return;
+    }
+
     const transaction = db.transaction("files", "readonly");
     const request = transaction.objectStore("files").get(id);
 
@@ -139,6 +163,7 @@ function getFile(id) {
 
 function removeFile(id) {
   return new Promise(function(resolve, reject) {
+
     if (!db || !id) {
       resolve();
       return;
@@ -192,7 +217,10 @@ function formatDate(date) {
 }
 
 function validDate(date) {
+  if (!date) return false;
+
   const now = new Date();
+
   const today =
     now.getFullYear() + "-" +
     String(now.getMonth() + 1).padStart(2, "0") + "-" +
@@ -205,7 +233,10 @@ function formatSize(bytes) {
   if (!bytes) return "";
 
   if (bytes < 1024) return bytes + " B";
-  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+
+  if (bytes < 1048576) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
 
   return (bytes / 1048576).toFixed(2) + " MB";
 }
@@ -247,7 +278,7 @@ function updateFileName() {
     box.appendChild(label);
   }
 
-  label.textContent = input.files.length
+  label.textContent = input.files && input.files.length
     ? "Fichier sélectionné : " + input.files[0].name
     : "";
 }
@@ -260,32 +291,59 @@ function updateFileName() {
 async function saveDoc(event) {
   if (event) event.preventDefault();
 
+  const numberField = document.getElementById("docNumber");
   const titleField = document.getElementById("docTitle");
   const dateField = document.getElementById("docDate");
   const serviceField = document.getElementById("docService");
   const input = document.getElementById("docFile");
 
-  if (!titleField || !dateField || !serviceField) return;
+  if (!numberField || !titleField || !dateField || !serviceField) {
+    alert("Erreur : un ou plusieurs champs sont introuvables.");
+    return;
+  }
 
   const title = titleField.value.trim();
   const date = dateField.value;
   const service = serviceField.value;
-  const file = input && input.files ? input.files[0] : null;
 
-  if (!title || !date || !service) {
-    alert("Veuillez remplir tous les champs obligatoires.");
+  const missing = [];
+
+  if (!numberField.value.trim()) {
+    missing.push("Numéro du dossier");
+  }
+
+  if (!title) {
+    missing.push("Nom du dossier");
+  }
+
+  if (!date) {
+    missing.push("Date du dossier");
+  }
+
+  if (!service) {
+    missing.push("Service concerné");
+  }
+
+  if (missing.length > 0) {
+    alert("Champ(s) manquant(s) : " + missing.join(", "));
     return;
   }
 
   if (!validDate(date)) {
     alert("La date doit être comprise entre 2020 et aujourd'hui.");
+    dateField.focus();
     return;
   }
 
   if (SERVICES.indexOf(service) === -1) {
-    alert("Service invalide.");
+    alert("Service invalide : " + service);
+    serviceField.focus();
     return;
   }
+
+  const file = input && input.files && input.files.length
+    ? input.files[0]
+    : null;
 
   if (file) {
     const extension = file.name.split(".").pop().toLowerCase();
@@ -346,7 +404,8 @@ async function saveDoc(event) {
     window.location.href = "index.html#documents";
 
   } catch (error) {
-    console.error(error);
+    console.error("VAULTRA save error:", error);
+
     alert("Erreur lors de l'enregistrement du dossier.");
   }
 }
@@ -412,6 +471,7 @@ async function deleteDocument(id) {
     render();
 
   } catch (error) {
+    console.error(error);
     alert("Impossible de supprimer le dossier.");
   }
 }
@@ -442,6 +502,7 @@ async function openDocumentFile(id) {
     }, 30000);
 
   } catch (error) {
+    console.error(error);
     alert("Impossible d'ouvrir le fichier.");
   }
 }
@@ -458,7 +519,9 @@ function renderStatistics() {
 
   const year = new Date().getFullYear();
 
-  if (total) total.textContent = documents.length;
+  if (total) {
+    total.textContent = documents.length;
+  }
 
   if (yearTotal) {
     yearTotal.textContent = documents.filter(function(doc) {
@@ -582,6 +645,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
   if (dateField) {
     const now = new Date();
+
     const today =
       now.getFullYear() + "-" +
       String(now.getMonth() + 1).padStart(2, "0") + "-" +
