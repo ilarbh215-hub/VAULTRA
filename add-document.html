@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080710">
+  <title>VAULTRA | Ajouter un dossier</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">V</div>
+      <div>
+        <h2>VAULTRA</h2>
+        <span>Digital Archive System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <a href="index.html#dashboard" class="nav-link">
+        <span>⌂</span> Tableau de bord
+      </a>
+      <a href="index.html#documents" class="nav-link">
+        <span>▤</span> Documents
+      </a>
+      <a href="index.html#services" class="nav-link">
+        <span>▦</span> Services
+      </a>
+      <a href="index.html#activities" class="nav-link">
+        <span>◷</span> Historique
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        Système opérationnel
+      </div>
+      <span class="sidebar-version">VAULTRA · Version 1.0</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="topbar-label">ESPACE DE GESTION</p>
+        <h2>Nouvel enregistrement</h2>
+      </div>
+
+      <a href="index.html#documents" class="back-button">
+        ← Retour aux documents
+      </a>
+    </header>
+
+    <section class="content-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-subtitle">GESTION DOCUMENTAIRE</span>
+          <h2>Ajouter un dossier</h2>
+          <p>Renseignez les informations du nouveau dossier.</p>
+        </div>
+      </div>
+
+      <div class="add-document-card">
+
+        <div class="form-intro">
+          <div class="form-intro-icon">＋</div>
+          <div>
+            <h3>Informations du dossier</h3>
+            <p>Les champs marqués d'un astérisque sont obligatoires.</p>
+          </div>
+        </div>
+
+        <form id="documentForm" onsubmit="saveDoc(event)">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="docNumber">Numéro du dossier</label>
+              <input
+                type="text"
+                id="docNumber"
+                placeholder="001"
+                readonly
+                required
+              >
+              <small class="field-hint">
+                Numéro généré automatiquement.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="docTitle">Nom du dossier *</label>
+              <input
+                type="text"
+                id="docTitle"
+                placeholder="Saisir le nom du dossier"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="docDate">Date du dossier *</label>
+              <input
+                type="date"
+                id="docDate"
+                min="2020-01-01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="docService">Service concerné *</label>
+              <select id="docService" required>
+                <option value="">Sélectionner un service</option>
+                <option value="Ressources humaines">Ressources humaines</option>
+                <option value="Comptabilité">Comptabilité</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Juridique">Juridique</option>
+                <option value="MGX">MGX</option>
+                <option value="Gestion de stock">Gestion de stock</option>
+                <option value="Secrétariat">Secrétariat</option>
+                <option value="Archives">Archives</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Investissement">Investissement</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group attachment-group">
+            <label for="docFile">Fichier numérique</label>
+
+            <div class="file-upload">
+              <input
+                type="file"
+                id="docFile"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+              >
+              <p>Choisir un fichier depuis votre appareil</p>
+              <span>PDF, Word, Excel ou image</span>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <a href="index.html#documents" class="cancel-button">
+              Annuler
+            </a>
+
+            <button type="submit" class="primary-button">
+              Enregistrer le dossier
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+
+    <footer class="main-footer">
+      <span>VAULTRA Digital Archive System</span>
+      <span>© 2026 · Tous droits réservés</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js?v=3"></script>
+
+</body>
+</html>
