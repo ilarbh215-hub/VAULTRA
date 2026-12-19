@@ -5,6 +5,7 @@
 
 const DOC_KEY = "vaultra_documents";
 const ACT_KEY = "vaultra_activities";
+const COUNTER_KEY = "vaultra_document_counter";
 const DB_NAME = "vaultra_files";
 
 const SERVICES = [
@@ -42,6 +43,34 @@ function loadData() {
 function saveData() {
   localStorage.setItem(DOC_KEY, JSON.stringify(documents));
   localStorage.setItem(ACT_KEY, JSON.stringify(activities));
+}
+
+
+/* =================================
+   AUTOMATIC DOCUMENT NUMBER
+================================= */
+
+function getNextDocumentNumber() {
+  const savedCounter =
+    parseInt(localStorage.getItem(COUNTER_KEY), 10) || 0;
+
+  const existingMax = documents.reduce(function(max, doc) {
+    const match = String(doc.number || "").match(/(\d+)$/);
+
+    if (!match) return max;
+
+    return Math.max(max, parseInt(match[1], 10));
+  }, 0);
+
+  return Math.max(savedCounter, existingMax) + 1;
+}
+
+function updateNextDocumentNumber() {
+  const field = document.getElementById("docNumber");
+
+  if (!field) return;
+
+  field.value = String(getNextDocumentNumber()).padStart(3, "0");
 }
 
 
@@ -156,13 +185,19 @@ function formatDate(date) {
   if (!date) return "-";
 
   const parts = date.split("-");
+
   return parts.length === 3
     ? parts[2] + "/" + parts[1] + "/" + parts[0]
     : date;
 }
 
 function validDate(date) {
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today =
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
   return date >= "2020-01-01" && date <= today;
 }
 
@@ -191,31 +226,6 @@ function addActivity(message) {
 
   saveData();
   renderActivities();
-}
-
-
-/* =================================
-   MODAL
-================================= */
-
-function openModal() {
-  const modal = document.getElementById("documentModal");
-  const form = document.getElementById("documentForm");
-
-  if (!modal) return;
-
-  if (form) form.reset();
-
-  updateFileName();
-  modal.classList.add("show");
-}
-
-function closeModal() {
-  const modal = document.getElementById("documentModal");
-
-  if (modal) {
-    modal.classList.remove("show");
-  }
 }
 
 
@@ -250,14 +260,19 @@ function updateFileName() {
 async function saveDoc(event) {
   if (event) event.preventDefault();
 
-  const number = document.getElementById("docNumber").value.trim();
-  const title = document.getElementById("docTitle").value.trim();
-  const date = document.getElementById("docDate").value;
-  const service = document.getElementById("docService").value;
+  const titleField = document.getElementById("docTitle");
+  const dateField = document.getElementById("docDate");
+  const serviceField = document.getElementById("docService");
   const input = document.getElementById("docFile");
-  const file = input.files[0];
 
-  if (!number || !title || !date || !service) {
+  if (!titleField || !dateField || !serviceField) return;
+
+  const title = titleField.value.trim();
+  const date = dateField.value;
+  const service = serviceField.value;
+  const file = input && input.files ? input.files[0] : null;
+
+  if (!title || !date || !service) {
     alert("Veuillez remplir tous les champs obligatoires.");
     return;
   }
@@ -272,18 +287,13 @@ async function saveDoc(event) {
     return;
   }
 
-  const duplicate = documents.some(function(doc) {
-    return doc.number.toLowerCase() === number.toLowerCase();
-  });
-
-  if (duplicate) {
-    alert("Ce numéro de dossier existe déjà.");
-    return;
-  }
-
   if (file) {
     const extension = file.name.split(".").pop().toLowerCase();
-    const allowed = ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png"];
+
+    const allowed = [
+      "pdf", "doc", "docx", "xls",
+      "xlsx", "jpg", "jpeg", "png"
+    ];
 
     if (allowed.indexOf(extension) === -1) {
       alert("Format de fichier non autorisé.");
@@ -295,6 +305,9 @@ async function saveDoc(event) {
       return;
     }
   }
+
+  const nextNumber = getNextDocumentNumber();
+  const number = String(nextNumber).padStart(3, "0");
 
   const newDoc = {
     id: createId(),
@@ -318,14 +331,19 @@ async function saveDoc(event) {
     }
 
     documents.unshift(newDoc);
+
+    localStorage.setItem(COUNTER_KEY, String(nextNumber));
+
     saveData();
 
-    addActivity("Ajout du dossier " + number + " - " + title + " (" + service + ")");
+    addActivity(
+      "Ajout du dossier " + number +
+      " - " + title + " (" + service + ")"
+    );
 
-    render();
-    closeModal();
+    alert("Dossier " + number + " enregistré avec succès.");
 
-    alert("Dossier enregistré avec succès.");
+    window.location.href = "index.html#documents";
 
   } catch (error) {
     console.error(error);
@@ -388,6 +406,7 @@ async function deleteDocument(id) {
     });
 
     saveData();
+
     addActivity("Suppression du dossier " + doc.number);
 
     render();
@@ -509,7 +528,8 @@ function renderActivities() {
   if (!container) return;
 
   if (!activities.length) {
-    container.innerHTML = '<p class="empty-state">Aucune activité enregistrée.</p>';
+    container.innerHTML =
+      '<p class="empty-state">Aucune activité enregistrée.</p>';
     return;
   }
 
@@ -555,20 +575,22 @@ document.addEventListener("DOMContentLoaded", async function() {
 
   if (fileInput) {
     fileInput.addEventListener("change", updateFileName);
+    updateFileName();
   }
 
-  const modal = document.getElementById("documentModal");
+  const dateField = document.getElementById("docDate");
 
-  if (modal) {
-    modal.addEventListener("click", function(event) {
-      if (event.target === modal) closeModal();
-    });
+  if (dateField) {
+    const now = new Date();
+    const today =
+      now.getFullYear() + "-" +
+      String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+
+    dateField.max = today;
   }
 
-  document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") closeModal();
-  });
-
+  updateNextDocumentNumber();
   render();
 });
 
@@ -577,9 +599,8 @@ document.addEventListener("DOMContentLoaded", async function() {
    GLOBAL FUNCTIONS
 ================================= */
 
-window.openModal = openModal;
-window.closeModal = closeModal;
 window.saveDoc = saveDoc;
 window.searchDocs = searchDocs;
 window.deleteDocument = deleteDocument;
 window.openDocumentFile = openDocumentFile;
+window.updateFileName = updateFileName;
