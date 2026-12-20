@@ -6,187 +6,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080710">
   <title>VAULTRA | Détails du dossier</title>
-  <link rel="stylesheet" href="style.css?v=6">
+
+  <link rel="stylesheet" href="./style.css?v=8">
 
   <style>
     .details-page {
-      padding: 25px 0;
       max-width: 1050px;
+      margin: auto;
+      padding: 25px 0;
     }
 
     .details-heading {
-      margin-bottom: 28px;
+      text-align: center;
+      margin: 25px 0;
     }
 
     .details-heading h1 {
-      margin: 8px 0;
+      margin: 10px 0;
       font-size: 30px;
     }
 
-    .details-heading p {
-      opacity: .65;
-    }
-
     .details-card {
-      padding: 30px;
-      background: linear-gradient(135deg,#19152b,#100e1b);
-      border: 1px solid rgba(149,101,255,.3);
-      border-radius: 22px;
-      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+      background: linear-gradient(135deg,#171326,#100e1c);
+      border: 1px solid rgba(149,101,255,.4);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 0 25px rgba(149,101,255,.08);
     }
 
-    .details-card-header {
-      display:flex;
-      align-items:center;
-      gap:18px;
-      padding-bottom:25px;
-      border-bottom:1px solid rgba(149,101,255,.2);
-      margin-bottom:25px;
-    }
-
-    .details-icon {
-      width:65px;
-      height:65px;
-      display:grid;
-      place-items:center;
-      border-radius:18px;
-      background:rgba(149,101,255,.15);
-      color:#b99aff;
-      font-size:28px;
-    }
-
-    .details-card-header h2 {
-      margin:0 0 7px;
-      font-size:23px;
-      overflow-wrap:anywhere;
-    }
-
-    .details-card-header p {
-      margin:0;
-      color:#a98aff;
-      font-size:13px;
+    .details-number {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(149,101,255,.15);
+      color: #b99aff;
+      font-weight: 800;
+      margin-bottom: 22px;
     }
 
     .details-grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 18px;
     }
 
     .detail-field {
-      padding:20px;
-      border:1px solid rgba(149,101,255,.18);
-      background:rgba(255,255,255,.025);
-      border-radius:14px;
-      min-width:0;
+      padding: 18px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(149,101,255,.2);
+      border-radius: 13px;
+      min-width: 0;
     }
 
-    .detail-field span {
-      display:block;
-      color:#a99dbf;
-      font-size:12px;
-      margin-bottom:10px;
+    .detail-field label {
+      display: block;
+      color: #a99fbd;
+      font-size: 12px;
+      margin-bottom: 10px;
     }
 
     .detail-field strong {
-      display:block;
-      color:#f4f0ff;
-      font-size:17px;
-      overflow-wrap:anywhere;
+      display: block;
+      color: #f4f0ff;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-field input,
+    .detail-field select {
+      width: 100%;
+      padding: 12px;
+      color: #f4f0ff;
+      background: #0d0b16;
+      border: 1px solid #51406f;
+      border-radius: 9px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    .detail-field option {
+      background: #151222;
     }
 
     .attachment-section {
-      margin-top:25px;
-      padding:22px;
-      background:rgba(149,101,255,.07);
-      border:1px solid rgba(149,101,255,.2);
-      border-radius:15px;
+      margin-top: 25px;
+      padding: 22px;
+      border: 1px solid rgba(71,124,255,.3);
+      border-radius: 15px;
+      background: rgba(71,124,255,.05);
     }
 
     .attachment-section h3 {
-      margin:0 0 12px;
-    }
-
-    .attachment-section p {
-      color:#b9b1ca;
-      overflow-wrap:anywhere;
+      margin-top: 0;
     }
 
     .attachment-actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
     }
 
-    .detail-button {
-      display:inline-flex;
-      justify-content:center;
-      align-items:center;
-      padding:13px 19px;
-      border-radius:11px;
-      text-decoration:none;
-      border:1px solid #59427f;
-      background:#241b3a;
-      color:white;
-      font-weight:600;
-      cursor:pointer;
+    .attachment-actions a,
+    .details-action {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 1px solid #51406f;
+      border-radius: 10px;
+      background: #29213e;
+      color: #f4f0ff;
+      text-decoration: none;
+      cursor: pointer;
+      font: inherit;
     }
 
-    .detail-button.primary {
-      background:linear-gradient(120deg,#9565ff,#477cff);
-      border:0;
+    .details-action.primary {
+      background: linear-gradient(135deg,#9565ff,#477cff);
+      border: 0;
+      color: white;
     }
 
-    .detail-button:disabled {
-      opacity:.5;
-      cursor:not-allowed;
+    .details-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
     }
 
-    .details-footer {
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:25px;
+    .attachment-preview {
+      margin-top: 18px;
+      width: 100%;
+      min-height: 350px;
+      border: 1px solid rgba(149,101,255,.25);
+      border-radius: 12px;
+      background: #080710;
+      overflow: hidden;
     }
 
-    .details-error {
-      padding:30px;
-      text-align:center;
-      background:#171326;
-      border:1px solid #49345e;
-      border-radius:17px;
+    .attachment-preview iframe {
+      width: 100%;
+      height: 500px;
+      border: 0;
     }
 
-    .details-error h2 {
-      color:#c5a9ff;
+    .attachment-preview img {
+      display: block;
+      max-width: 100%;
+      max-height: 500px;
+      margin: auto;
+      object-fit: contain;
     }
 
-    #pdfPreview {
-      width:100%;
-      height:600px;
-      border:1px solid rgba(149,101,255,.2);
-      border-radius:12px;
-      margin-top:18px;
-      background:white;
-      display:none;
+    .hidden {
+      display: none !important;
+    }
+
+    .details-message {
+      text-align: center;
+      padding: 45px 20px;
+      background: #12101e;
+      border: 1px solid rgba(149,101,255,.3);
+      border-radius: 15px;
     }
 
     @media(max-width:650px) {
       .details-grid {
-        grid-template-columns:1fr;
+        grid-template-columns: 1fr;
       }
 
       .details-card {
-        padding:19px;
+        padding: 18px;
       }
 
       .details-heading h1 {
-        font-size:24px;
+        font-size: 23px;
       }
 
-      #pdfPreview {
-        height:450px;
+      .attachment-preview iframe {
+        height: 350px;
       }
     }
   </style>
@@ -197,6 +194,7 @@
 <div class="app-container">
 
   <aside class="sidebar">
+
     <div class="brand">
       <div class="brand-logo">V</div>
       <div>
@@ -236,6 +234,7 @@
       </div>
       <span class="sidebar-version">VAULTRA · Version 2.0</span>
     </div>
+
   </aside>
 
   <main class="main-content">
@@ -253,17 +252,139 @@
 
     <section class="details-page">
 
-      <div class="details-heading">
-        <span class="section-subtitle">INFORMATIONS DU DOSSIER</span>
-        <h1>Détails du dossier</h1>
-        <p>Consultez les informations et la pièce jointe du dossier.</p>
+      <div id="detailsContent">
+
+        <div class="details-heading">
+          <span class="section-subtitle">ARCHIVE NUMÉRIQUE</span>
+          <h1>Fiche du dossier</h1>
+          <p>Informations détaillées du document sélectionné.</p>
+        </div>
+
+        <div class="details-card">
+
+          <div class="details-number" id="documentNumber">
+            DOSSIER ---
+          </div>
+
+          <div class="details-grid">
+
+            <div class="detail-field">
+              <label>NUMÉRO DU DOSSIER</label>
+              <strong id="viewNumber"></strong>
+            </div>
+
+            <div class="detail-field">
+              <label>NOM DU DOSSIER</label>
+              <strong id="viewTitle"></strong>
+            </div>
+
+            <div class="detail-field">
+              <label>DATE DU DOSSIER</label>
+              <strong id="viewDate"></strong>
+            </div>
+
+            <div class="detail-field">
+              <label>SERVICE</label>
+              <strong id="viewService"></strong>
+            </div>
+
+          </div>
+
+          <div class="attachment-section">
+            <h3>📎 Pièce jointe</h3>
+            <p id="attachmentName">Chargement de la pièce jointe...</p>
+
+            <div class="attachment-actions" id="attachmentActions"></div>
+
+            <div id="attachmentPreview" class="attachment-preview hidden"></div>
+          </div>
+
+          <div class="details-actions">
+            <button type="button" class="details-action primary" id="editButton">
+              ✎ Modifier le dossier
+            </button>
+
+            <a href="documents.html" class="details-action">
+              Retour à la liste
+            </a>
+          </div>
+
+        </div>
+
       </div>
 
-      <div id="detailsContent">
-        <div class="details-error">
-          <h2>Chargement du dossier...</h2>
-          <p>Veuillez patienter.</p>
+      <div id="editContent" class="details-card hidden">
+
+        <div class="details-heading">
+          <span class="section-subtitle">MODIFICATION</span>
+          <h1>Modifier le dossier</h1>
+          <p>Modifiez les informations puis enregistrez.</p>
         </div>
+
+        <form id="editForm">
+
+          <div class="details-grid">
+
+            <div class="detail-field">
+              <label>NUMÉRO DU DOSSIER</label>
+              <strong id="editNumber"></strong>
+            </div>
+
+            <div class="detail-field">
+              <label for="editTitle">NOM DU DOSSIER</label>
+              <input id="editTitle" type="text" required>
+            </div>
+
+            <div class="detail-field">
+              <label for="editDate">DATE DU DOSSIER</label>
+              <input id="editDate" type="date" min="2020-01-01" required>
+            </div>
+
+            <div class="detail-field">
+              <label for="editService">SERVICE</label>
+              <select id="editService" required>
+                <option value="">Choisir un service</option>
+                <option>Ressources humaines</option>
+                <option>Comptabilité</option>
+                <option>Commerce</option>
+                <option>Juridique</option>
+                <option>MGX</option>
+                <option>Gestion de stock</option>
+                <option>Secrétariat</option>
+                <option>Archives</option>
+                <option>Informatique</option>
+                <option>Investissement</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="attachment-section">
+            <h3>Pièce jointe actuelle</h3>
+            <p id="editAttachmentName">Aucune pièce jointe</p>
+            <p>La modification des informations ne supprime pas le fichier joint.</p>
+          </div>
+
+          <div class="details-actions">
+            <button type="submit" class="details-action primary">
+              Enregistrer les modifications
+            </button>
+
+            <button type="button" class="details-action" id="cancelEdit">
+              Annuler
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div id="notFound" class="details-message hidden">
+        <h2>Dossier introuvable</h2>
+        <p>Ce dossier n'existe pas ou n'est plus disponible.</p>
+        <a href="documents.html" class="details-action primary">
+          Retour aux dossiers
+        </a>
       </div>
 
     </section>
@@ -274,27 +395,23 @@
     </footer>
 
   </main>
+
 </div>
 
 <script>
 (function () {
-  const container = document.getElementById("detailsContent");
-  const params = new URLSearchParams(window.location.search);
+
+  const params = new URLSearchParams(location.search);
   const documentId = params.get("id");
 
-  let currentObjectUrl = null;
+  const detailsContent = document.getElementById("detailsContent");
+  const editContent = document.getElementById("editContent");
+  const notFound = document.getElementById("notFound");
 
-  function safe(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    })[char]);
-  }
+  let currentDocument = null;
+  let attachmentUrl = null;
 
-  function loadDocuments() {
+  const getDocuments = () => {
     try {
       const data = JSON.parse(
         localStorage.getItem("vaultra_documents") || "[]"
@@ -303,194 +420,246 @@
     } catch {
       return [];
     }
+  };
+
+  const saveDocuments = documents => {
+    localStorage.setItem(
+      "vaultra_documents",
+      JSON.stringify(documents)
+    );
+  };
+
+  function showMessage(element) {
+    element.classList.remove("hidden");
   }
 
-  function showError(message) {
-    container.innerHTML = `
-      <div class="details-error">
-        <h2>Dossier introuvable</h2>
-        <p>${safe(message)}</p>
-        <br>
-        <a class="detail-button primary" href="documents.html">
-          Retour aux dossiers
-        </a>
-      </div>`;
+  function hideMessage(element) {
+    element.classList.add("hidden");
   }
 
-  function getAttachment(fileId) {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) {
-        reject(new Error("IndexedDB indisponible."));
-        return;
-      }
+  function loadDocument() {
 
-      const request = indexedDB.open("vaultra_files");
+    const documents = getDocuments();
 
-      request.onerror = () => reject(request.error);
+    currentDocument = documents.find(
+      item => String(item.id) === String(documentId)
+    );
 
-      request.onsuccess = () => {
-        const db = request.result;
-
-        if (!db.objectStoreNames.contains("files")) {
-          db.close();
-          reject(new Error("Archive des pièces jointes introuvable."));
-          return;
-        }
-
-        const transaction = db.transaction("files", "readonly");
-        const store = transaction.objectStore("files");
-        const getRequest = store.get(fileId);
-
-        getRequest.onsuccess = () => {
-          const result = getRequest.result;
-          db.close();
-
-          if (result && result.blob) {
-            resolve(result);
-          } else {
-            reject(new Error("Pièce jointe introuvable."));
-          }
-        };
-
-        getRequest.onerror = () => {
-          db.close();
-          reject(getRequest.error);
-        };
-      };
-    });
-  }
-
-  async function showAttachment(doc) {
-    const status = document.getElementById("attachmentStatus");
-    const preview = document.getElementById("pdfPreview");
-    const openButton = document.getElementById("openFile");
-    const downloadButton = document.getElementById("downloadFile");
-
-    if (!doc.fileId) {
-      status.textContent = "Aucune pièce jointe enregistrée.";
-      openButton.style.display = "none";
-      downloadButton.style.display = "none";
+    if (!currentDocument) {
+      hideMessage(detailsContent);
+      showMessage(notFound);
       return;
     }
 
-    try {
-      const fileRecord = await getAttachment(doc.fileId);
-      currentObjectUrl = URL.createObjectURL(fileRecord.blob);
+    hideMessage(notFound);
+    hideMessage(editContent);
+    showMessage(detailsContent);
 
-      status.textContent = fileRecord.name || doc.fileName || "Fichier joint";
+    document.getElementById("documentNumber").textContent =
+      "DOSSIER " + (currentDocument.number || "---");
 
-      openButton.href = currentObjectUrl;
-      openButton.target = "_blank";
-      openButton.rel = "noopener";
+    document.getElementById("viewNumber").textContent =
+      currentDocument.number || "Non renseigné";
 
-      downloadButton.href = currentObjectUrl;
-      downloadButton.download =
-        fileRecord.name || doc.fileName || "document";
+    document.getElementById("viewTitle").textContent =
+      currentDocument.title || "Sans titre";
 
-      const fileName = fileRecord.name || doc.fileName || "";
-      const isPDF =
-        fileRecord.blob.type === "application/pdf" ||
-        fileName.toLowerCase().endsWith(".pdf");
+    document.getElementById("viewDate").textContent =
+      currentDocument.date || "Non renseignée";
 
-      if (isPDF) {
-        preview.src = currentObjectUrl;
-        preview.style.display = "block";
-      }
-    } catch (error) {
-      status.textContent =
-        "La pièce jointe n'est pas disponible sur cet appareil.";
-      openButton.style.display = "none";
-      downloadButton.style.display = "none";
+    document.getElementById("viewService").textContent =
+      currentDocument.service || "Non renseigné";
+
+    document.getElementById("editNumber").textContent =
+      currentDocument.number || "---";
+
+    document.getElementById("editTitle").value =
+      currentDocument.title || "";
+
+    document.getElementById("editDate").value =
+      currentDocument.date || "";
+
+    document.getElementById("editService").value =
+      currentDocument.service || "";
+
+    const fileName = currentDocument.fileName || "";
+
+    document.getElementById("attachmentName").textContent =
+      fileName || "Aucune pièce jointe";
+
+    document.getElementById("editAttachmentName").textContent =
+      fileName || "Aucune pièce jointe";
+
+    loadAttachment();
+  }
+
+  function loadAttachment() {
+
+    const actions = document.getElementById("attachmentActions");
+    const preview = document.getElementById("attachmentPreview");
+
+    actions.innerHTML = "";
+    preview.innerHTML = "";
+    hideMessage(preview);
+
+    if (attachmentUrl) {
+      URL.revokeObjectURL(attachmentUrl);
+      attachmentUrl = null;
     }
+
+    if (!currentDocument || !currentDocument.fileId) {
+      document.getElementById("attachmentName").textContent =
+        "Aucune pièce jointe enregistrée.";
+      return;
+    }
+
+    if (!window.indexedDB) {
+      document.getElementById("attachmentName").textContent =
+        "Stockage des pièces jointes indisponible.";
+      return;
+    }
+
+    const request = indexedDB.open("vaultra_files");
+
+    request.onerror = function () {
+      document.getElementById("attachmentName").textContent =
+        "Impossible d'accéder au fichier joint.";
+    };
+
+    request.onsuccess = function () {
+
+      const db = request.result;
+
+      if (!db.objectStoreNames.contains("files")) {
+        db.close();
+        document.getElementById("attachmentName").textContent =
+          "Fichier introuvable dans le stockage.";
+        return;
+      }
+
+      const transaction = db.transaction("files", "readonly");
+      const store = transaction.objectStore("files");
+      const fileRequest = store.get(currentDocument.fileId);
+
+      fileRequest.onsuccess = function () {
+
+        const file = fileRequest.result;
+
+        if (!file || !file.blob) {
+          document.getElementById("attachmentName").textContent =
+            "Le fichier joint est indisponible.";
+          db.close();
+          return;
+        }
+
+        const blob = file.blob;
+        const name = file.name || currentDocument.fileName || "document";
+
+        attachmentUrl = URL.createObjectURL(blob);
+
+        document.getElementById("attachmentName").textContent = name;
+
+        const openLink = document.createElement("a");
+        openLink.href = attachmentUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener";
+        openLink.textContent = "Ouvrir le fichier";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = attachmentUrl;
+        downloadLink.download = name;
+        downloadLink.textContent = "Télécharger";
+
+        actions.append(openLink, downloadLink);
+
+        if (blob.type === "application/pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = attachmentUrl;
+          iframe.title = "Aperçu du document PDF";
+          preview.appendChild(iframe);
+          showMessage(preview);
+
+        } else if (blob.type.startsWith("image/")) {
+          const image = document.createElement("img");
+          image.src = attachmentUrl;
+          image.alt = name;
+          preview.appendChild(image);
+          showMessage(preview);
+        }
+
+        db.close();
+      };
+
+      fileRequest.onerror = function () {
+        document.getElementById("attachmentName").textContent =
+          "Erreur lors de la lecture du fichier.";
+        db.close();
+      };
+    };
   }
 
-  function renderDocument(doc) {
-    container.innerHTML = `
-      <div class="details-card">
+  document.getElementById("editButton").addEventListener("click", () => {
+    hideMessage(detailsContent);
+    showMessage(editContent);
+  });
 
-        <div class="details-card-header">
-          <div class="details-icon">▤</div>
-          <div>
-            <h2>${safe(doc.title || "Sans titre")}</h2>
-            <p>DOSSIER N° ${safe(doc.number || "---")}</p>
-          </div>
-        </div>
+  document.getElementById("cancelEdit").addEventListener("click", () => {
+    loadDocument();
+  });
 
-        <div class="details-grid">
+  document.getElementById("editForm").addEventListener("submit", event => {
 
-          <div class="detail-field">
-            <span>NUMÉRO DU DOSSIER</span>
-            <strong>${safe(doc.number || "---")}</strong>
-          </div>
+    event.preventDefault();
 
-          <div class="detail-field">
-            <span>NOM DU DOSSIER</span>
-            <strong>${safe(doc.title || "---")}</strong>
-          </div>
+    if (!currentDocument) return;
 
-          <div class="detail-field">
-            <span>DATE DU DOSSIER</span>
-            <strong>${safe(doc.date || "---")}</strong>
-          </div>
+    const title = document.getElementById("editTitle").value.trim();
+    const date = document.getElementById("editDate").value;
+    const service = document.getElementById("editService").value;
 
-          <div class="detail-field">
-            <span>SERVICE RESPONSABLE</span>
-            <strong>${safe(doc.service || "---")}</strong>
-          </div>
+    if (!title || !date || !service) {
+      alert("Veuillez remplir tous les champs.");
+      return;
+    }
 
-        </div>
+    if (date < "2020-01-01") {
+      alert("La date doit être à partir de 2020.");
+      return;
+    }
 
-        <div class="attachment-section">
-          <h3>📎 Pièce jointe</h3>
-          <p id="attachmentStatus">Vérification de la pièce jointe...</p>
+    const documents = getDocuments();
 
-          <div class="attachment-actions">
-            <a id="openFile" class="detail-button primary"
-               href="#" style="display:none">
-              Ouvrir le fichier
-            </a>
+    const index = documents.findIndex(
+      item => String(item.id) === String(documentId)
+    );
 
-            <a id="downloadFile" class="detail-button"
-               href="#" download style="display:none">
-              Télécharger
-            </a>
-          </div>
+    if (index === -1) {
+      alert("Dossier introuvable.");
+      return;
+    }
 
-          <iframe id="pdfPreview" title="Aperçu PDF"></iframe>
-        </div>
+    documents[index] = {
+      ...documents[index],
+      title,
+      date,
+      service
+    };
 
-        <div class="details-footer">
-          <a href="documents.html" class="detail-button">
-            ← Retour aux dossiers
-          </a>
-        </div>
+    try {
+      saveDocuments(documents);
+      alert("Les modifications ont été enregistrées.");
+      loadDocument();
+    } catch (error) {
+      alert("Impossible d'enregistrer les modifications.");
+    }
 
-      </div>
-    `;
+  });
 
-    showAttachment(doc);
-  }
-
-  if (!documentId) {
-    showError("Aucun identifiant de dossier n'a été fourni.");
-    return;
-  }
-
-  const documents = loadDocuments();
-  const doc = documents.find(
-    item => String(item.id) === String(documentId)
-  );
-
-  if (!doc) {
-    showError("Ce dossier n'existe pas dans les archives de cet appareil.");
-    return;
-  }
-
-  renderDocument(doc);
+  loadDocument();
 
   window.addEventListener("beforeunload", () => {
-    if (currentObjectUrl) {
-      URL.revokeObjectURL(currentObjectUrl);
+    if (attachmentUrl) {
+      URL.revokeObjectURL(attachmentUrl);
     }
   });
 
