@@ -8,6 +8,7 @@
   <title>VAULTRA | Activités</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="app-container">
@@ -19,7 +20,7 @@
     </div>
 
     <nav>
-      <p>MENU PRINCIPAL</p>
+      <p class="nav-title">MENU PRINCIPAL</p>
       <a href="index.html">Tableau de bord</a>
       <a href="documents.html">Dossiers</a>
       <a href="add-document.html">Nouveau dossier</a>
@@ -30,18 +31,27 @@
 
   <main class="main-content">
 
-    <header>
+    <header class="page-header">
       <p>VAULTRA / JOURNAL</p>
       <h1>Historique des activités</h1>
-      <p>Suivez les opérations de votre archive.</p>
+      <p>Suivez toutes les opérations de votre archive.</p>
     </header>
 
-    <section>
-      <h2>Total des activités : <span id="totalActivities">0</span></h2>
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p>Total des activités</p>
+        <h2 id="totalActivities">0</h2>
+      </div>
     </section>
 
-    <section>
-      <h2>Journal des opérations</h2>
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Journal des opérations</h2>
+        <button type="button" onclick="location.reload()">
+          Actualiser
+        </button>
+      </div>
+
       <div id="activityList">
         <p>Chargement...</p>
       </div>
@@ -53,39 +63,18 @@
 <script src="script.js"></script>
 
 <script>
-(function () {
-  const list = document.getElementById("activityList");
-  const total = document.getElementById("totalActivities");
+document.addEventListener("DOMContentLoaded", function() {
+  const activities = JSON.parse(
+    localStorage.getItem("vaultra_activities") || "[]"
+  );
 
-  try {
-    const data = JSON.parse(
-      localStorage.getItem("vaultra_activities") || "[]"
-    );
+  document.getElementById("totalActivities").textContent =
+    activities.length;
 
-    total.textContent = data.length;
-
-    if (!data.length) {
-      list.innerHTML = "<p>Aucune activité enregistrée.</p>";
-      return;
-    }
-
-    list.innerHTML = data.map(item => `
-      <div class="activity-item">
-        <p>${safe(item.message || "Opération")}</p>
-        <small>${safe(item.date || "")}</small>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    list.innerHTML = "<p>Impossible de charger les activités.</p>";
+  if (typeof renderActivities === "function") {
+    renderActivities();
   }
-
-  function safe(value) {
-    const div = document.createElement("div");
-    div.textContent = String(value);
-    return div.innerHTML;
-  }
-})();
+});
 </script>
 
 </body>
