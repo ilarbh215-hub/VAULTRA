@@ -5,11 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080710">
-  <title>VAULTRA | Digital Archive</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>VAULTRA | Dashboard</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-
 <body>
+
 <div class="app-container">
 
   <aside class="sidebar">
@@ -23,10 +23,26 @@
 
     <nav class="sidebar-nav">
       <p class="nav-label">MENU PRINCIPAL</p>
-      <a href="#dashboard" class="nav-link active"><span>⌂</span> Tableau de bord</a>
-      <a href="#documents" class="nav-link"><span>▤</span> Documents</a>
-      <a href="#services" class="nav-link"><span>▦</span> Services</a>
-      <a href="#activities" class="nav-link"><span>◷</span> Historique</a>
+
+      <a href="index.html" class="nav-link active">
+        <span>⌂</span> Tableau de bord
+      </a>
+
+      <a href="documents.html" class="nav-link">
+        <span>▤</span> Dossiers
+      </a>
+
+      <a href="add-document.html" class="nav-link">
+        <span>＋</span> Nouveau dossier
+      </a>
+
+      <a href="services.html" class="nav-link">
+        <span>▦</span> Services
+      </a>
+
+      <a href="activities.html" class="nav-link">
+        <span>◷</span> Historique
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -34,7 +50,7 @@
         <span class="status-dot"></span>
         Système opérationnel
       </div>
-      <span class="sidebar-version">VAULTRA · Version 1.0</span>
+      <span class="sidebar-version">VAULTRA · Version 2.0</span>
     </div>
   </aside>
 
@@ -43,35 +59,45 @@
     <header class="topbar">
       <div>
         <p class="topbar-label">ESPACE DE GESTION</p>
-        <h2>Digital Archive</h2>
+        <h2>Tableau de bord</h2>
       </div>
+
       <a href="add-document.html" class="primary-button">
-        <span>＋</span> Ajouter un dossier
+        ＋ Nouveau dossier
       </a>
     </header>
 
     <section id="dashboard" class="dashboard-section">
+
       <div class="hero">
         <div class="hero-content">
-          <span class="hero-tag">ARCHIVE MANAGEMENT SYSTEM</span>
+          <span class="hero-tag">
+            ARCHIVE MANAGEMENT SYSTEM
+          </span>
+
           <h1>Bienvenue sur VAULTRA</h1>
+
           <p>
-            Gérez, classez et retrouvez vos dossiers numériques
-            depuis un espace de travail centralisé.
+            Votre espace intelligent de gestion,
+            d'organisation et de conservation
+            des archives numériques.
           </p>
-          <a href="add-document.html" class="hero-button">
-            ＋ Nouveau dossier
+
+          <a href="documents.html" class="hero-button">
+            Explorer les dossiers →
           </a>
         </div>
+
         <div class="hero-decoration">V</div>
       </div>
 
       <div class="stats-grid">
+
         <div class="stat-card">
           <div class="stat-icon">▤</div>
           <p>Total des dossiers</p>
           <h2 id="total">0</h2>
-          <span>Enregistrés dans le système</span>
+          <span>Dossiers enregistrés</span>
         </div>
 
         <div class="stat-card">
@@ -87,113 +113,45 @@
           <h2 id="serviceTotal">10</h2>
           <span>Services disponibles</span>
         </div>
-      </div>
-    </section>
 
-    <section id="documents" class="content-section">
+      </div>
+
       <div class="section-heading">
         <div>
-          <span class="section-subtitle">GESTION DOCUMENTAIRE</span>
-          <h2>Liste des dossiers</h2>
-          <p>Consultez et gérez les dossiers enregistrés.</p>
-        </div>
-        <a href="add-document.html" class="secondary-button">
-          ＋ Ajouter
-        </a>
-      </div>
-
-      <div class="search-panel">
-        <div class="search-field">
-          <label for="search">Recherche</label>
-          <input type="search" id="search"
-            placeholder="Rechercher par numéro ou nom..."
-            oninput="searchDocs()">
-        </div>
-
-        <div class="search-field">
-          <label for="serviceFilter">Service</label>
-          <select id="serviceFilter" onchange="searchDocs()">
-            <option value="">Tous les services</option>
-            <option value="Ressources humaines">Ressources humaines</option>
-            <option value="Comptabilité">Comptabilité</option>
-            <option value="Commerce">Commerce</option>
-            <option value="Juridique">Juridique</option>
-            <option value="MGX">MGX</option>
-            <option value="Gestion de stock">Gestion de stock</option>
-            <option value="Secrétariat">Secrétariat</option>
-            <option value="Archives">Archives</option>
-            <option value="Informatique">Informatique</option>
-            <option value="Investissement">Investissement</option>
-          </select>
-        </div>
-
-        <div class="search-field">
-          <label for="dateSearch">Date du dossier</label>
-          <input type="date" id="dateSearch"
-            min="2020-01-01" onchange="searchDocs()">
-        </div>
-      </div>
-
-      <div class="table-container">
-        <table class="documents-table">
-          <thead>
-            <tr>
-              <th>Numéro</th>
-              <th>Nom du dossier</th>
-              <th>Date</th>
-              <th>Service</th>
-              <th>Fichier</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="results">
-            <tr>
-              <td colspan="6" class="empty-state">
-                Aucun dossier enregistré pour le moment.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="services" class="content-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-subtitle">ORGANISATION</span>
-          <h2>Services de l'entreprise</h2>
-          <p>Structure de classement des dossiers par service.</p>
+          <span class="section-subtitle">ESPACE DE TRAVAIL</span>
+          <h2>Accès rapide</h2>
+          <p>Choisissez la section que vous souhaitez consulter.</p>
         </div>
       </div>
 
       <div class="services-grid">
-        <div class="service-card"><span>01</span><h3>Ressources humaines</h3><p>Gestion du personnel</p></div>
-        <div class="service-card"><span>02</span><h3>Comptabilité</h3><p>Gestion comptable et financière</p></div>
-        <div class="service-card"><span>03</span><h3>Commerce</h3><p>Activités commerciales</p></div>
-        <div class="service-card"><span>04</span><h3>Juridique</h3><p>Gestion juridique</p></div>
-        <div class="service-card"><span>05</span><h3>MGX</h3><p>Classement des dossiers MGX</p></div>
-        <div class="service-card"><span>06</span><h3>Gestion de stock</h3><p>Gestion des stocks</p></div>
-        <div class="service-card"><span>07</span><h3>Secrétariat</h3><p>Gestion administrative</p></div>
-        <div class="service-card"><span>08</span><h3>Archives</h3><p>Gestion des archives</p></div>
-        <div class="service-card"><span>09</span><h3>Informatique</h3><p>Gestion informatique</p></div>
-        <div class="service-card"><span>10</span><h3>Investissement</h3><p>Gestion des investissements</p></div>
-      </div>
-    </section>
 
-    <section id="activities" class="content-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-subtitle">SUIVI DU SYSTÈME</span>
-          <h2>Historique des activités</h2>
-          <p>Suivez les dernières opérations effectuées.</p>
-        </div>
+        <a href="documents.html" class="service-card">
+          <span>01</span>
+          <h3>Dossiers</h3>
+          <p>Consulter tous les dossiers archivés</p>
+        </a>
+
+        <a href="add-document.html" class="service-card">
+          <span>02</span>
+          <h3>Nouveau dossier</h3>
+          <p>Enregistrer un nouveau dossier</p>
+        </a>
+
+        <a href="services.html" class="service-card">
+          <span>03</span>
+          <h3>Services</h3>
+          <p>Explorer les services de l'entreprise</p>
+        </a>
+
+        <a href="activities.html" class="service-card">
+          <span>04</span>
+          <h3>Historique</h3>
+          <p>Consulter les opérations du système</p>
+        </a>
+
       </div>
 
-      <div class="activity-panel">
-        <div id="activityList">
-          <p class="empty-state">Aucune activité enregistrée.</p>
-        </div>
-      </div>
     </section>
 
     <footer class="main-footer">
@@ -204,6 +162,6 @@
   </main>
 </div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
