@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080710">
+  <title>VAULTRA | Dossiers</title>
+  <link rel="stylesheet" href="style.css?v=5">
+
+  <style>
+    .documents-page {
+      padding: 25px 0;
+    }
+
+    .documents-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:28px;
+    }
+
+    .documents-header h1 {
+      margin:8px 0;
+      font-size:30px;
+    }
+
+    .documents-header p {
+      opacity:.65;
+      margin:0;
+    }
+
+    .documents-tools {
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:14px;
+      margin-bottom:24px;
+    }
+
+    .documents-tools input,
+    .documents-tools select {
+      width:100%;
+      padding:15px;
+      color:#f4f0ff;
+      background:#151222;
+      border:1px solid #39304f;
+      border-radius:12px;
+      outline:none;
+    }
+
+    .documents-tools input:focus,
+    .documents-tools select:focus {
+      border-color:#9565ff;
+    }
+
+    .documents-tools option {
+      background:#151222;
+      color:white;
+    }
+
+    .documents-summary {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+      opacity:.8;
+    }
+
+    .documents-list {
+      display:grid;
+      gap:14px;
+    }
+
+    .document-item {
+      display:grid;
+      grid-template-columns:65px 1fr auto;
+      align-items:center;
+      gap:18px;
+      padding:20px;
+      background:linear-gradient(135deg,#171326,#100e1c);
+      border:1px solid rgba(149,101,255,.22);
+      border-radius:17px;
+      transition:.25s;
+    }
+
+    .document-item:hover {
+      border-color:#9565ff;
+      transform:translateY(-2px);
+      box-shadow:0 8px 30px rgba(110,70,255,.12);
+    }
+
+    .document-number {
+      width:55px;
+      height:55px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:rgba(149,101,255,.14);
+      color:#b99aff;
+      font-weight:800;
+    }
+
+    .document-info h3 {
+      margin:0 0 8px;
+      color:#f4f0ff;
+      font-size:17px;
+    }
+
+    .document-meta {
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:12px;
+      opacity:.65;
+    }
+
+    .document-actions {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .document-actions a,
+    .document-actions button {
+      text-decoration:none;
+      padding:10px 13px;
+      border-radius:9px;
+      color:#eee8ff;
+      background:#29213e;
+      border:1px solid #45365f;
+      cursor:pointer;
+      font-size:12px;
+    }
+
+    .document-actions .delete-btn {
+      background:#321b2b;
+      border-color:#693047;
+      color:#ff9cb7;
+    }
+
+    .empty-documents {
+      text-align:center;
+      padding:65px 20px;
+      background:#12101e;
+      border:1px dashed #45365f;
+      border-radius:18px;
+    }
+
+    .empty-documents .empty-icon {
+      font-size:42px;
+      color:#a98aff;
+      margin-bottom:12px;
+    }
+
+    .empty-documents h3 {
+      margin:8px 0;
+    }
+
+    .empty-documents p {
+      opacity:.6;
+    }
+
+    @media(max-width:750px) {
+      .documents-tools {
+        grid-template-columns:1fr;
+      }
+
+      .document-item {
+        grid-template-columns:50px 1fr;
+        gap:12px;
+      }
+
+      .document-number {
+        width:45px;
+        height:45px;
+      }
+
+      .document-actions {
+        grid-column:1 / -1;
+      }
+
+      .documents-header h1 {
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">V</div>
+      <div>
+        <h2>VAULTRA</h2>
+        <span>Digital Archive System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-label">MENU PRINCIPAL</p>
+
+      <a href="index.html" class="nav-link">
+        <span>⌂</span> Tableau de bord
+      </a>
+
+      <a href="documents.html" class="nav-link active">
+        <span>▤</span> Dossiers
+      </a>
+
+      <a href="add-document.html" class="nav-link">
+        <span>＋</span> Nouveau dossier
+      </a>
+
+      <a href="services.html" class="nav-link">
+        <span>▦</span> Services
+      </a>
+
+      <a href="activities.html" class="nav-link">
+        <span>◷</span> Historique
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        Système opérationnel
+      </div>
+      <span class="sidebar-version">VAULTRA · Version 2.0</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="topbar-label">GESTION DOCUMENTAIRE</p>
+        <h2>Dossiers archivés</h2>
+      </div>
+
+      <a href="add-document.html" class="primary-button">
+        ＋ Nouveau dossier
+      </a>
+    </header>
+
+    <section class="documents-page">
+
+      <div class="documents-header">
+        <div>
+          <span class="section-subtitle">ARCHIVES NUMÉRIQUES</span>
+          <h1>Bibliothèque des dossiers</h1>
+          <p>Consultez et gérez tous les dossiers enregistrés.</p>
+        </div>
+      </div>
+
+      <div class="documents-tools">
+
+        <input
+          type="search"
+          id="docsSearch"
+          placeholder="Rechercher par numéro, nom ou service..."
+        >
+
+        <select id="docsService">
+          <option value="">Tous les services</option>
+          <option>Ressources humaines</option>
+          <option>Comptabilité</option>
+          <option>Commerce</option>
+          <option>Juridique</option>
+          <option>MGX</option>
+          <option>Gestion de stock</option>
+          <option>Secrétariat</option>
+          <option>Archives</option>
+          <option>Informatique</option>
+          <option>Investissement</option>
+        </select>
+
+        <input type="date" id="docsDate" aria-label="Filtrer par date">
+
+      </div>
+
+      <div class="documents-summary">
+        <span>Liste des dossiers</span>
+        <strong id="docsCount">0 dossier</strong>
+      </div>
+
+      <div id="docsList" class="documents-list"></div>
+
+    </section>
+
+    <footer class="main-footer">
+      <span>VAULTRA Digital Archive System</span>
+      <span>© 2026 · Tous droits réservés</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js?v=5"></script>
+
+<script>
+(function () {
+  const list = document.getElementById("docsList");
+  const count = document.getElementById("docsCount");
+  const search = document.getElementById("docsSearch");
+  const service = document.getElementById("docsService");
+  const date = document.getElementById("docsDate");
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    })[char]);
+  }
+
+  function getDocuments() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem("vaultra_documents") || "[]"
+      );
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderVaultDocs() {
+    const documents = getDocuments();
+
+    const query = search.value.trim().toLowerCase();
+    const selectedService = service.value;
+    const selectedDate = date.value;
+
+    const filtered = documents.filter(doc => {
+      const matchesText = [
+        doc.number,
+        doc.title,
+        doc.service
+      ].some(value => String(value || "").toLowerCase().includes(query));
+
+      const matchesService =
+        !selectedService || doc.service === selectedService;
+
+      const matchesDate =
+        !selectedDate || doc.date === selectedDate;
+
+      return matchesText && matchesService && matchesDate;
+    });
+
+    count.textContent =
+      filtered.length + (filtered.length === 1 ? " dossier" : " dossiers");
+
+    if (!filtered.length) {
+      list.innerHTML = `
+        <div class="empty-documents">
+          <div class="empty-icon">▤</div>
+          <h3>Aucun dossier trouvé</h3>
+          <p>Essayez une autre recherche ou ajoutez un nouveau dossier.</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(doc => `
+      <article class="document-item">
+
+        <div class="document-number">
+          ${escapeHTML(doc.number || "---")}
+        </div>
+
+        <div class="document-info">
+          <h3>${escapeHTML(doc.title || "Sans titre")}</h3>
+
+          <div class="document-meta">
+            <span>▣ ${escapeHTML(doc.date || "Date inconnue")}</span>
+            <span>▦ ${escapeHTML(doc.service || "Service inconnu")}</span>
+            <span>${doc.fileName ? "📎 " + escapeHTML(doc.fileName) : "Sans pièce jointe"}</span>
+          </div>
+        </div>
+
+        <div class="document-actions">
+          <a href="document-details.html?id=${encodeURIComponent(doc.id)}">
+            Détails
+          </a>
+
+          ${doc.fileId ? `
+            <button type="button"
+              onclick="openDocumentFile('${String(doc.fileId).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}')">
+              Télécharger
+            </button>` : ""}
+
+          <button class="delete-btn" type="button"
+            onclick="removeVaultDocument('${String(doc.id).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}')">
+            Supprimer
+          </button>
+        </div>
+
+      </article>
+    `).join("");
+  }
+
+  window.removeVaultDocument = function(id) {
+    if (!confirm("Voulez-vous vraiment supprimer ce dossier ?")) return;
+
+    if (typeof window.deleteDocument === "function") {
+      window.deleteDocument(id);
+      renderVaultDocs();
+    } else {
+      alert("La fonction de suppression est indisponible.");
+    }
+  };
+
+  search.addEventListener("input", renderVaultDocs);
+  service.addEventListener("change", renderVaultDocs);
+  date.addEventListener("change", renderVaultDocs);
+
+  window.addEventListener("storage", renderVaultDocs);
+
+  renderVaultDocs();
+})();
+</script>
+
+</body>
+</html>
