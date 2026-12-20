@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAULTRA | Activités</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body>
+
+<div class="app-container">
+
+<aside class="sidebar">
+  <div class="brand">
+    <h2>V <span>VAULTRA</span></h2>
+    <p>Digital Archive System</p>
+  </div>
+
+  <nav>
+    <p class="nav-title">MENU PRINCIPAL</p>
+    <a href="index.html">Tableau de bord</a>
+    <a href="documents.html">Dossiers</a>
+    <a href="add-document.html">Nouveau dossier</a>
+    <a href="services.html">Services</a>
+    <a class="active" href="activities.html">Activités</a>
+  </nav>
+</aside>
+
+<main class="main-content">
+
+<header class="page-header">
+  <div>
+    <p>VAULTRA / JOURNAL</p>
+    <h1>Historique des activités</h1>
+    <span>Suivez toutes les opérations effectuées dans l'archive.</span>
+  </div>
+</header>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <p>Total des activités</p>
+    <h2 id="totalActivities">0</h2>
+  </div>
+  <div class="stat-card">
+    <p>Dernière activité</p>
+    <h2 id="lastActivity">—</h2>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-header">
+    <h2>Journal des opérations</h2>
+    <button id="refreshBtn" type="button">Actualiser</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Opération</th>
+          <th>Dossier</th>
+          <th>Date et heure</th>
+        </tr>
+      </thead>
+      <tbody id="activitiesTable">
+        <tr>
+          <td colspan="3">Chargement...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const ACT_KEY = "vaultra_activities";
+
+function loadActivities() {
+  const activities = JSON.parse(
+    localStorage.getItem(ACT_KEY) || "[]"
+  );
+
+  const tbody = document.getElementById("activitiesTable");
+
+  document.getElementById("totalActivities").textContent =
+    activities.length;
+
+  if (activities.length) {
+    const last = activities[0];
+    document.getElementById("lastActivity").textContent =
+      last.date || last.timestamp || "—";
+  }
+
+  if (!activities.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3">Aucune activité enregistrée.</td>
+      </tr>`;
+    return;
+  }
+
+  tbody.innerHTML = activities.map(activity => {
+    const operation =
+      activity.action ||
+      activity.type ||
+      activity.description ||
+      "Opération";
+
+    const dossier =
+      activity.documentNumber ||
+      activity.number ||
+      activity.document ||
+      "—";
+
+    const date =
+      activity.date ||
+      activity.timestamp ||
+      activity.createdAt ||
+      "—";
+
+    return `
+      <tr>
+        <td>${escapeHTML(operation)}</td>
+        <td>${escapeHTML(dossier)}</td>
+        <td>${escapeHTML(date)}</td>
+      </tr>`;
+  }).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+document.getElementById("refreshBtn").addEventListener(
+  "click",
+  loadActivities
+);
+
+loadActivities();
+</script>
+
+</body>
+</html>
