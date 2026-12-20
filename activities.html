@@ -6,132 +6,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080710">
   <title>VAULTRA | Activités</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="app-container">
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">V</div>
-      <div>
-        <h2>VAULTRA</h2>
-        <span>Digital Archive System</span>
-      </div>
+      <h2>VAULTRA</h2>
+      <p>Digital Archive System</p>
     </div>
 
-    <nav class="sidebar-nav">
-      <p class="nav-label">MENU PRINCIPAL</p>
-      <a class="nav-link" href="index.html">Tableau de bord</a>
-      <a class="nav-link" href="documents.html">Dossiers</a>
-      <a class="nav-link" href="add-document.html">Nouveau dossier</a>
-      <a class="nav-link" href="services.html">Services</a>
-      <a class="nav-link active" href="activities.html">Activités</a>
+    <nav>
+      <p>MENU PRINCIPAL</p>
+      <a href="index.html">Tableau de bord</a>
+      <a href="documents.html">Dossiers</a>
+      <a href="add-document.html">Nouveau dossier</a>
+      <a href="services.html">Services</a>
+      <a href="activities.html" class="active">Activités</a>
     </nav>
-
-    <div class="sidebar-bottom">
-      <p class="sidebar-status">
-        <span class="status-dot"></span>
-        Système actif
-      </p>
-    </div>
   </aside>
 
   <main class="main-content">
 
-    <header class="topbar">
-      <div>
-        <p class="topbar-label">VAULTRA / JOURNAL</p>
-        <h2>Historique des activités</h2>
-      </div>
+    <header>
+      <p>VAULTRA / JOURNAL</p>
+      <h1>Historique des activités</h1>
+      <p>Suivez les opérations de votre archive.</p>
     </header>
 
-    <section class="hero">
-      <div class="hero-content">
-        <span class="hero-tag">ACTIVITY CENTER</span>
-        <h1>Journal des opérations</h1>
-        <p>
-          Consultez l'historique des opérations effectuées
-          dans votre système d'archivage.
-        </p>
-      </div>
-      <div class="hero-decoration">V</div>
+    <section>
+      <h2>Total des activités : <span id="totalActivities">0</span></h2>
     </section>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon">◈</div>
-        <p>Total des activités</p>
-        <h2 id="totalActivities">0</h2>
-        <span>Opérations enregistrées</span>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">◷</div>
-        <p>Dernière activité</p>
-        <h2 id="lastActivity">—</h2>
-        <span>Dernière opération enregistrée</span>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">✦</div>
-        <p>État du journal</p>
-        <h2>Actif</h2>
-        <span>Historique local</span>
+    <section>
+      <h2>Journal des opérations</h2>
+      <div id="activityList">
+        <p>Chargement...</p>
       </div>
     </section>
-
-    <section class="content-section">
-      <div class="section-heading">
-        <div>
-          <p class="section-subtitle">ARCHIVE SYSTEM</p>
-          <h2>Historique complet</h2>
-          <p>Liste des dernières opérations enregistrées.</p>
-        </div>
-
-        <button class="secondary-button" type="button"
-          onclick="location.reload()">
-          Actualiser
-        </button>
-      </div>
-
-      <div class="activity-panel">
-        <div id="activityList">
-          <p class="empty-state">Chargement des activités...</p>
-        </div>
-      </div>
-    </section>
-
-    <footer class="main-footer">
-      <span>VAULTRA — Digital Archive System</span>
-      <span>Activity History</span>
-    </footer>
 
   </main>
 </div>
 
-<script src="script.js?v=5"></script>
+<script src="script.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
+  const list = document.getElementById("activityList");
+  const total = document.getElementById("totalActivities");
+
   try {
-    const activities = JSON.parse(
+    const data = JSON.parse(
       localStorage.getItem("vaultra_activities") || "[]"
     );
 
-    document.getElementById("totalActivities").textContent =
-      Array.isArray(activities) ? activities.length : 0;
+    total.textContent = data.length;
 
-    if (Array.isArray(activities) && activities.length > 0) {
-      document.getElementById("lastActivity").textContent =
-        activities[0].date || "—";
+    if (!data.length) {
+      list.innerHTML = "<p>Aucune activité enregistrée.</p>";
+      return;
     }
+
+    list.innerHTML = data.map(item => `
+      <div class="activity-item">
+        <p>${safe(item.message || "Opération")}</p>
+        <small>${safe(item.date || "")}</small>
+      </div>
+    `).join("");
+
   } catch (error) {
-    document.getElementById("totalActivities").textContent = "0";
+    list.innerHTML = "<p>Impossible de charger les activités.</p>";
   }
-});
+
+  function safe(value) {
+    const div = document.createElement("div");
+    div.textContent = String(value);
+    return div.innerHTML;
+  }
+})();
 </script>
 
 </body>
